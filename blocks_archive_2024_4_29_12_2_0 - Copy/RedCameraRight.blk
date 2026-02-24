@@ -1,0 +1,5620 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id="h_4q]^+cuMwY?7E#7$Pc">x</variable>
+<variable id="R{3+3{j6;,uRMizwTeH6">y</variable>
+<variable id="LKJp$s*%NDd{(F8CnXnr">Distance</variable>
+<variable id="am^ecx|=iFDW;[Hbvii@">LeftBool</variable>
+<variable id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</variable>
+<variable id="Pha4XzzRk@LnI~5Ih_~b">RightBool</variable>
+<variable id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</variable>
+<variable id="kK,fU{ynLy~2)|8vRUSF">hatLocation</variable>
+<variable id="OlJB[R?bruF2C6T]y:j,">myTfodRecognitions</variable>
+<variable id="GbGppX|Gc6.D!Jd+GUWr">Direction</variable>
+<variable id="+|n,$fpg^S]kxk6GXl$T">i</variable>
+<variable type="TfodProcessor.Builder" id="nN$Hc]Yea=/(:3{Flx89">myTfodProcessorBuilder</variable>
+<variable id="3.)/eLHm(iRl1^Qsq;Hb">USE_WEBCAM</variable>
+<variable id="2(2G$#dr!gUmh_~QL5ZA">myTfodProcessor</variable>
+<variable id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</variable>
+<variable type="VisionPortal.Builder" id="wx@xgbnS_]b0DQL.08Qg">myVisionPortalBuilder</variable>
+<variable id="Xk!_{IPng0#/P|7dx?3N">myVisionPortal</variable>
+<variable id="cGrZXkDN|+,rFhq5;T;j">LiftPosition</variable>
+<variable id="1w-ibV_#u9_?E8P?rxR6">LiftBrake</variable>
+</variables>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="-2298" y="-559">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="45" w="532">This function is executed when this OpMode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="comment" id="vG1;7$#*;crH,9)V$Lbq">
+<field name="COMMENT">This 2023-2024 OpMode illustrates the basics of TensorFlow Object Detection, using </field>
+<next>
+<block type="comment" id="9x+Pw7NIMObh.ppqpbxk">
+<field name="COMMENT">a custom TFLite object detection model.</field>
+<next>
+<block type="variables_set" id="+WOa|3hz0c^Rah6+[;U4">
+<field name="VAR" id="3.)/eLHm(iRl1^Qsq;Hb">USE_WEBCAM</field>
+<value name="VALUE">
+<block type="logic_boolean" id="C]dWgdzJ2YW[h}=7w5QN">
+<field name="BOOL">TRUE</field>
+</block>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="f5VC4xOrYYZrGzpFY}@G">
+<mutation name="initTfod"/>
+<comment pinned="false" h="60" w="270">Initialize TFOD before waitForStart.</comment>
+<next>
+<block type="comment" id="/TX8,^RvHuP6X%R,Py^^">
+<field name="COMMENT">Wait for the match to begin.</field>
+<next>
+<block type="telemetry_addTextData_All" id="Y/b(p3p_Ls7l_.)bQt%8">
+<value name="KEY">
+<shadow type="text" id="]K/@Q[7z:EBSoy.ggFCo">
+<field name="TEXT">DS preview on/off</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="eV-62@bA|1V9{)n7lim2">
+<field name="TEXT">3 dots, Camera Stream</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="/Zm[n8^)(`(S}Ab9j!;|">
+<value name="KEY">
+<shadow type="text" id="E)4aB(Zb2,Da/0v0AiN=">
+<field name="TEXT">&gt;</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="^u5_oh+s(.Vs1Kk;$yw9">
+<field name="TEXT">Touch Play to start OpMode</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_update" id="CcM7+$syN,5p}u1NCi8q">
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_if" id="}Q?5mbxSO8Di;i!__6[y">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id=")o%YFX/#9kvv^sgXr4~5"/>
+</value>
+<statement name="DO0">
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="linearOpMode_opModeIsActive" id="e)cr{!2VIET83s,JWC.="/>
+</value>
+<statement name="DO">
+<block type="procedures_callnoreturn" id="1gvMm%Z3sFW-i|1[op?W">
+<mutation name="telemetryTfod"/>
+<next>
+<block type="telemetry_update" id="exvivmft-pX$n!1,8Ea$">
+<comment pinned="false" h="55" w="295">Push telemetry to the Driver Station.</comment>
+<next>
+<block type="controls_if" id="!7_WSukNml?WxUrVW=}Y">
+<mutation elseif="2"/>
+<value name="IF0">
+<block type="logic_compare" id="[Te{BrQ6tnt{J`3FcOjd">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="_9,citN*G^li+Z%(Zj9}">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="Nu#M`qFC;:`2Jo[4MQDS">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="procedures_callnoreturn" id="EW3Q,_HW|02cjw7T?veB">
+<mutation name="redLeft"/>
+<next>
+<block type="linearOpMode_requestOpModeStop" id="#(2Z@9:10-ALYR=17z_g"/>
+</next>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="GH/M|v{,v6_TwTHMl]I%">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="zR7?iwcDE92,F(`T$xF|">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id=";tz={rOn-y~C$U;VxJf`">
+<field name="NUM">2</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="procedures_callnoreturn" id="0y+J3cICr-=}I9jC7-n.">
+<mutation name="redMiddle"/>
+<next>
+<block type="linearOpMode_requestOpModeStop" id="pVXPX1eX))g}RycL4=ln"/>
+</next>
+</block>
+</statement>
+<value name="IF2">
+<block type="logic_compare" id="WhiA9STVT*wtwGUbt7qE">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id=";s99/R4L^uUZ2joQ#c?(">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="BRTMt./U.iZ[j8~z0|Li">
+<field name="NUM">3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO2">
+<block type="procedures_callnoreturn" id="wh.e;E!wf!X*j//aO4wR">
+<mutation name="redRight"/>
+<next>
+<block type="linearOpMode_sleep_Number" id="jjoCwI:;J87CrtGs%}K7">
+<comment pinned="false" h="46" w="191">Share the CPU.</comment>
+<value name="MILLISECONDS">
+<shadow type="math_number" id="w~.7$M*lJeh#@I/xsbHy">
+<field name="NUM">20</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_requestOpModeStop" id="x+kI}Zfth?I{m4]ADPdy"/>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="}urC;]t01ZSwL;.T[Ou/">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="nHP+eLQXZnMf$GP.l+2:">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">DpadDown</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="visionPortal_stopStreaming" id="WxT@T#Ky#v5b~U}F-piA">
+<comment pinned="false" h="150" w="325">Temporarily stop the streaming session.</comment>
+<value name="VISION_PORTAL">
+<block type="variables_get" id="+oda$..:Xa3Va0rMe{;L">
+<field name="VAR" id="Xk!_{IPng0#/P|7dx?3N">myVisionPortal</field>
+</block>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="gamepad_getProperty_Boolean" id="4p5t*;5@A|8*!R_$E^Fw">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">DpadUp</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<statement name="DO1">
+<block type="visionPortal_resumeStreaming" id="TRp3/F9RhWFZnU3l.]ei">
+<comment pinned="false" h="150" w="325">Resume the streaming session if previously stopped.</comment>
+<value name="VISION_PORTAL">
+<block type="variables_get" id="{Bzk]pC5=f5AS/,gp5T{">
+<field name="VAR" id="Xk!_{IPng0#/P|7dx?3N">myVisionPortal</field>
+</block>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="(rU-p_T_/B|vExcs}liL">
+<field name="COMMENT">Put run blocks here.</field>
+<next>
+<block type="comment" id="Jh/;L$n@JuX8AQJDFCul">
+<field name="COMMENT">Put loop blocks here.</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="logic_compare" id="DkDq(;K;|c-caXO2JX8V" x="-1742" y="-130">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="WG-$em27$J.k0j_{c@Pz">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="@w6TZFO(^Rs5liGG8Q[Z">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+<block type="procedures_defnoreturn" id="@9K.,YN@2%=BX{3i-*[9" x="889" y="-50">
+<field name="NAME">initialize2</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Number" id="e?,=^jB{ai3=?@Aq8QAw">
+<field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"frontRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="WF%?da8)`Y|QLa*CFnbI">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="2VdR.y`W.Lq1b#Hr#Z^V">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="m$-#H0QFQ8UyeE.6hluk">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="253%cTk:Y/ebG%Bo]t/y">
+<field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"frontLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id=":M@_$Q1`IXqrCf(V4wMI">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="+{SzdfspVO~`c~X+|NLD">
+<field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"backLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="QpxW5V4u:DYkMgrl/m=!">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="eKfl)45YE5t4s5`ie@--">
+<field name="IDENTIFIER">cascadingLiftMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"cascadingLiftMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="%|z[2pvy!Qohqm0t57kQ">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="t#I.uE7YDIh}Y19,i7mO">
+<field name="IDENTIFIER">collectionMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"collectionMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="s7.JrD/HbSF`DtI;g|CJ">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="}q@F`CRrIEpyAw{Gfr9c">
+<field name="IDENTIFIER">suspensionLiftAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"suspensionLift"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Vpm@!;?qx]u_T=Mo(G/#">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="#XjI~[TmbOz7ZX5I5ns*">
+<field name="IDENTIFIER">cascadingLiftMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"cascadingLiftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="Wr_rT988-Wml1yGYCqN!">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="YEI{|Mt1^$/+0m=nB-|a">
+<field name="IDENTIFIER">suspensionLiftAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"suspensionLift"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="6;Bj.@)2._X08nPz}xEv">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="Xt_1y$KCSt~yTC`7o}2K">
+<field name="IDENTIFIER">cascadingLiftMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"cascadingLiftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="#!0Wz#`eA:ua:nt*KqX+">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="vo{bE/0OZfMwEIW1(I{0">
+<field name="IDENTIFIER">suspensionLiftAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"suspensionLift"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="!6Bv]4i_~DTPNqahcnCl">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="J,QQlo:t6~/C5NaZ.vv{">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="/_[jbF%EE6N4MKk87%wV">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="fWHkc(BTTHVRo;}_m{by">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="I~e[s?Ch_Xr)}}y1nkEA">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="J?nS?RE89m=*+zCrbU]!">
+<field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"frontLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="x=I(dn{CMTEo{5ZNZ/w,">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="r}L8^:uDbqK)qsC%QKZE">
+<field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"backLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="`IoEo|,@0XlHgNZ1VCue">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="W}D?=u]f=h[QAI4aTo.:">
+<field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"frontRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="hc9N[/I1T$_-4dwkN|zE">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="k^K|nGljN3ClOYVS*):J">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="MupyTsN?)zmktPr3C=K1">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="C?]hn`%0S5My[Fb[A5;^">
+<field name="IDENTIFIER">cascadingLiftMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"cascadingLiftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="1Y=0PS,m^J[:RWA{w@?3">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="5Bm)U?24x937xVAx7Et[">
+<field name="IDENTIFIER">collectionMotorAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"collectionMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id=".|f-{2BP/R:,7]KldxeV">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id=".,WLW}mPf1ZX2yjku]w^">
+<field name="IDENTIFIER">suspensionLiftAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"suspensionLift"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="ru;gDUgD[q#hArF3}+vl">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="b-$ILA2JYHW3u$bvu%C:">
+<field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"frontRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="Lz3!:rPaUqz-k1}#2Z5I">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="h0R%wgj#*rU({pMKARQm">
+<field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"frontLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="Ro-O-+$QsEZ;W~c:PImq">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="q.3%5?nSl_gUhf1)Jfi5">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="A4n41uQb;ihI5~s)N,Fk">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="*dFcNk8Jw.Q}#{_x?/Y8">
+<field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"backLeftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="8U!HurGudF$s}a;~)e4(">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="O!$AfD$wvwism35+HtMQ">
+<field name="IDENTIFIER">cascadingLiftMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"cascadingLiftMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="S[ty)-3}HOM]JPn:4[Db">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="dpZ!9(ks?o#@Kq52,VmD">
+<field name="IDENTIFIER">collectionMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"collectionMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="7Zb`3Yu?]-0OgT/S4((5">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="wIRo//X8rZ=o3o$8B*O!">
+<field name="IDENTIFIER">suspensionLiftAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"suspensionLift"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="L=ddXndgabm8ns*?xP_0">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="gu1F@,0p|ik9pfO+=b-L">
+<field name="IDENTIFIER">PlatformRotationAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PlatformRotation"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="M77aci4YA#ZcrBA:X(LV">
+<field name="NUM">0.15</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id=")Y|sc=VHz$gq.yG,0x}m">
+<field name="IDENTIFIER">launchServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"launchServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="{N[@WUg8N=_6SB_0c[~j">
+<field name="NUM">0.24</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="UkDO6,qN|B58p~TF5d`^">
+<field name="IDENTIFIER">PlatformRotationAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PlatformRotation"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="IK7l,a:O,$?#.dmJOAXQ">
+<field name="NUM">0.19</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="2)|YlaKUa4qmM$E3ldw`">
+<field name="IDENTIFIER">PixelHoldAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PixelHold"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Or3QucEE1~krc6u9.HcY">
+<field name="NUM">0.1</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="^tSIi|t2Pz-)29W4VURt">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="[1;$0paa7T)Kr3#oe4P^">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="BQy@}6DRdG-FU(u{esnr">
+<field name="VAR" id="cGrZXkDN|+,rFhq5;T;j">LiftPosition</field>
+<value name="VALUE">
+<block type="math_number" id="nE[Irf1b5(KK3q[TY84r">
+<field name="NUM">0.6</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="U4@M25wB;3#e/cUX%xy#">
+<field name="VAR" id="1w-ibV_#u9_?E8P?rxR6">LiftBrake</field>
+<value name="VALUE">
+<block type="math_number" id="oQ8HgnMrqiP#qM4aku+G">
+<field name="NUM">0.6</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="psZ}$:Rt`q4*sNr+-{g]">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="math_number" id="_KfwRMN5!QK%?V9@(2_D">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="([r.S-XMJjIO|s0qO}a4">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+<value name="VALUE">
+<block type="math_number" id="]YXe3xp.jXJJWAgLxv#J">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="/s7LjfD#rDF}9WK/VZch" x="-1538" y="128">
+<field name="NAME">telemetryTfod</field>
+<comment pinned="false" h="80" w="160">Display info (using telemetry) for a detected object</comment>
+<statement name="STACK">
+<block type="variables_set" id="7Fucjwj^^ab7:laBHtNa">
+<field name="VAR" id="OlJB[R?bruF2C6T]y:j,">myTfodRecognitions</field>
+<comment pinned="false" h="80" w="160">Get a list of recognitions from TFOD.</comment>
+<value name="VALUE">
+<block type="tfodProcessor_getRecognitions" id="m%oMSElt[4!Yf)zPY(G=">
+<value name="TFOD_PROCESSOR">
+<block type="variables_get" id="9wqUsyPBEDPL!nRF+kLN">
+<field name="VAR" id="2(2G$#dr!gUmh_~QL5ZA">myTfodProcessor</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="4%~%9+~2`{`n+-}ug?@N">
+<value name="KEY">
+<shadow type="text" id="pDbUKEeQO+jQ,aTx7g)_">
+<field name="TEXT"># Objects Detected</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="DRWu-r*O-0eJ4pG2n$_l">
+<field name="TEXT"/>
+</shadow>
+<block type="lists_length" id="%T~z%r^aLI*/u+|`/[~}">
+<value name="VALUE">
+<block type="variables_get" id="0wnBnve[l+0LlXElc?aH">
+<field name="VAR" id="OlJB[R?bruF2C6T]y:j,">myTfodRecognitions</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_forEach" id="-/47w@5g14o?VHJ#y=Jr">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+<comment pinned="false" h="81" w="199">Iterate through list and call a function to display info for each recognized object.</comment>
+<value name="LIST">
+<block type="variables_get" id="61gd{JV(~zM}Q8j+{|!/">
+<field name="VAR" id="OlJB[R?bruF2C6T]y:j,">myTfodRecognitions</field>
+</block>
+</value>
+<statement name="DO">
+<block type="comment" id="nH?fuNCsC3s^TFnm$]ri">
+<field name="COMMENT">Display info about the recognition.</field>
+<next>
+<block type="controls_if" id="6}=0dA?kPF=c(S:oY?J;">
+<value name="IF0">
+<block type="logic_compare" id="_.M8oRt}]SDmoWbb3}*A">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="tfodRecognition_getProperty_String" id="j.UVLu9-:I[]YEXlZ@=b">
+<field name="PROP">Label</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="cH{5(PpL1]1/Ic57tbr~">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="text" id="KR~bNB#@#@U4O3f1hz|o">
+<field name="TEXT">redProp</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="variables_set" id="%/o5GUZz$M@Dx0PB=gE[">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="1OG1Htvm0rhe8,KRpb%q" inline="false">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="po[yX85[niZlS5A}_zW@">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="J1$t^tbQv|}j8-^n5EzM">
+<field name="PROP">Left</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="Ah5KOc6j*$44gUUO%NoS">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id=";P-*XdC!5v9!P*1Uxx.h">
+<field name="PROP">Right</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="w-*4s|*@LQ?-N@q3X9!M">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="QZVG;HN|wjV]9_y$8B,k">
+<field name="NUM">2</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_if" id="F;0|4LLk+8=CPv88tO[N">
+<mutation elseif="2"/>
+<value name="IF0">
+<block type="logic_compare" id="dK$wne*;1Isk8Vs7cy%-">
+<field name="OP">GT</field>
+<value name="A">
+<block type="variables_get" id=",}PjIb+Jsc[8*sTYFTa.">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="`]d(XH?Sh#W5h8w7-yR2">
+<field name="NUM">450</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="variables_set" id="KvcLK`NSdG7kc#hvis-m">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+<value name="VALUE">
+<block type="math_number" id="$9+jv-nnyS(H+?;nPIlJ">
+<field name="NUM">3</field>
+</block>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="rHBhI~Fl!^jia!ICB8g-">
+<field name="OP">GT</field>
+<value name="A">
+<block type="variables_get" id="3zGJVS0z.-4ZVPsq_Bn5">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="z;v}I~~t!K9Uqxh^xUe^">
+<field name="NUM">200</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="variables_set" id="[adOY}%*rv$g*,~Lb5+0">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+<value name="VALUE">
+<block type="math_number" id="j+qQWQ~;5S-`CwK+1OvY">
+<field name="NUM">2</field>
+</block>
+</value>
+</block>
+</statement>
+<value name="IF2">
+<block type="logic_compare" id="vMt};^S6@ACP7e6T@L#6">
+<field name="OP">LT</field>
+<value name="A">
+<block type="variables_get" id="[tcr|Wt!!)L|d,1L1a,5">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="rclY?nPR1oab.b}O=yP^">
+<field name="NUM">200</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO2">
+<block type="variables_set" id="EiH+95+5sli=N~k8o+B3">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+<value name="VALUE">
+<block type="math_number" id="_BN3y.ly+mvAEvRvuB[D">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="~bRVN`9q9$vf6w0BSW@}">
+<field name="COMMENT">Display size</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_callnoreturn" id="h?Spx,(utax/X9}mFzYW" x="438" y="267">
+<mutation name="initialize2"/>
+</block>
+<block type="procedures_defnoreturn" id="RaohP|{yi7e;NE,*xI^]" x="413" y="330">
+<field name="NAME">encoder</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+</block>
+<block type="telemetry_addLine" id="`7iZg86yqzf}E:v}Jh@D" x="-2221" y="737">
+<value name="TEXT">
+<shadow type="text" id="5IsZU#RzJNY)o5$1[7Wn">
+<field name="TEXT"/>
+</shadow>
+</value>
+<next>
+<block type="comment" id="tlc0F80BdB`b([Xp;XEc">
+<field name="COMMENT">Display label and confidence.</field>
+</block>
+</next>
+</block>
+<block type="telemetry_addTextData_All" id=";6SFb8haRI5qo45n}iJ8" x="-2561" y="880">
+<comment pinned="false" h="80" w="160">Display the label and confidence for the recognition.</comment>
+<value name="KEY">
+<shadow type="text" id="_dKJensTqN?qDeXC6vm|">
+<field name="TEXT">Image</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="#+^2[kj(=_-pPWHzSDN^">
+<field name="TEXT">text</field>
+</shadow>
+<block type="text_join" id="%Z8N#7U!NO[^?MZd~8tp">
+<mutation items="4"/>
+<value name="ADD0">
+<block type="tfodRecognition_getProperty_String" id="d7@$bcm+3wluc1@Wtq|u">
+<field name="PROP">Label</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="}u)$1QfMPe1)p,Qs5Ku;">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="ADD1">
+<block type="text" id="hA{TP4y0BeN~b}s?-COU">
+<field name="TEXT"> (</field>
+</block>
+</value>
+<value name="ADD2">
+<block type="misc_formatNumber" id="W.:=!sbgnUq29]l%U@X,">
+<value name="NUMBER">
+<shadow type="math_number" id="s0SW(u(_U_AiC]RDGAM}">
+<field name="NUM">3.14159265</field>
+</shadow>
+<block type="math_arithmetic" id="QPn7xN.bb^5UFF3{wc:=">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="3x=;@]B}?wD~GAG,D^Jt">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="Ap}Xk?:^Np+gC01Vh61Z">
+<field name="PROP">Confidence</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="CYsYZ30]JD*A%GRzMCMp">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="n#$#(wn9a]/ut+7OX@dg">
+<field name="NUM">100</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="PRECISION">
+<shadow type="math_number" id="hKOX#ZdO}0q$?o;9]0^v">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="ADD3">
+<block type="text" id="oCx~}ujI~f;Jo|sBkHDT">
+<field name="TEXT"> % Conf.)</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="_98!oDhsOCBdhLYUP4uf">
+<field name="COMMENT">Display position.</field>
+</block>
+</next>
+</block>
+<block type="procedures_defnoreturn" id=":Un!nS!LS%^tq]:g4^?Z" x="-3" y="871">
+<field name="NAME">initTfod</field>
+<comment pinned="false" h="80" w="160">Initialize TensorFlow Object Detection.</comment>
+<statement name="STACK">
+<block type="comment" id="d.6#F{^$gM[hYq-pIL_d">
+<field name="COMMENT">First, create a TfodProcessor.Builder.</field>
+<next>
+<block type="tfodProcessorBuilder_create_assign" id="OP55K=7Mnj%#1mm%VP3[">
+<field name="TFOD_PROCESSOR_BUILDER" id="nN$Hc]Yea=/(:3{Flx89" variabletype="TfodProcessor.Builder">myTfodProcessorBuilder</field>
+<next>
+<block type="tfodProcessorBuilder_setModelFileName" id="@h!a/FM@:Eov=Nn5~S]X">
+<field name="TFOD_PROCESSOR_BUILDER" id="nN$Hc]Yea=/(:3{Flx89" variabletype="TfodProcessor.Builder">myTfodProcessorBuilder</field>
+<comment pinned="false" h="73" w="263">Set the name of the file where the model can be found.</comment>
+<value name="MODEL_FILE_NAME">
+<shadow type="text" id="Y7G+MVY+W?(5FgHo5@VN">
+<field name="TEXT">model_20231205_103437.tflite</field>
+</shadow>
+</value>
+<next>
+<block type="tfodProcessorBuilder_setModelLabels" id="k[)iz|;G9aYP!voFdm+0">
+<field name="TFOD_PROCESSOR_BUILDER" id="nN$Hc]Yea=/(:3{Flx89" variabletype="TfodProcessor.Builder">myTfodProcessorBuilder</field>
+<comment pinned="false" h="70" w="322">Set the full ordered list of labels the model is trained to recognize.</comment>
+<value name="LABELS">
+<block type="lists_create_with" id="MSfk~7I@{)P1Vpp@M/)o">
+<mutation items="12"/>
+<value name="ADD0">
+<block type="text" id="I.9Jd%KKnWJd`30{d^E(">
+<field name="TEXT">blueLeftStrike</field>
+</block>
+</value>
+<value name="ADD1">
+<block type="text" id="[iQm58V8(`:$+wRHBTd_">
+<field name="TEXT">blueMiddleStrike</field>
+</block>
+</value>
+<value name="ADD2">
+<block type="text" id="-H!*x*jx-r72vTY{7b!u">
+<field name="TEXT">blueProp</field>
+</block>
+</value>
+<value name="ADD3">
+<block type="text" id="a/Qao_MHNegd1$!bNI9z">
+<field name="TEXT">blueRightStrike</field>
+</block>
+</value>
+<value name="ADD4">
+<block type="text" id=")oE)lv@d4N~oZ)![].N/">
+<field name="TEXT">redLeftStrike</field>
+</block>
+</value>
+<value name="ADD5">
+<block type="text" id="M2ekgS3D|uy5$NEoe1p{">
+<field name="TEXT">redMiddleStrike</field>
+</block>
+</value>
+<value name="ADD6">
+<block type="text" id="3LE`m_*l~(N;+;^B8No,">
+<field name="TEXT">redProp</field>
+</block>
+</value>
+<value name="ADD7">
+<block type="text" id="1bhStA#99ed=Gb.uA9E$">
+<field name="TEXT">redRightStrike</field>
+</block>
+</value>
+<value name="ADD8">
+<block type="text" id="(ha=`[*mV8kqCSNbVPWs">
+<field name="TEXT">redeftStrike</field>
+</block>
+</value>
+<value name="ADD9">
+<block type="text" id="#0}7W6K87^vn*LD+C!t6">
+<field name="TEXT">redleftStrike</field>
+</block>
+</value>
+<value name="ADD10">
+<block type="logic_compare" id="gbY8Hm3_{$k[#jW](|j4">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="text" id="3s1M]0Sl`z]mcZ8PY?*K">
+<field name="TEXT">redeftStrike</field>
+</block>
+</value>
+<value name="B">
+<block type="text" id="80u,_G]kv!p;i(u)+MOG">
+<field name="TEXT">redleftStrike</field>
+</block>
+</value>
+</block>
+</value>
+<value name="ADD11">
+<block type="logic_compare" id="!-W3Vi56#FV~a?D5Z{zD">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="text" id="MQAH*KG!*12`*6{G,eA+">
+<field name="TEXT">redLeftStrike</field>
+</block>
+</value>
+<value name="B">
+<block type="text" id="fEM!dG0:l.y}ct2Zw+BW">
+<field name="TEXT">redeftStrike</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="tfodProcessorBuilder_setModelAspectRatio" id="cHaB.iFvd-6U6egr:0rQ">
+<field name="TFOD_PROCESSOR_BUILDER" id="nN$Hc]Yea=/(:3{Flx89" variabletype="TfodProcessor.Builder">myTfodProcessorBuilder</field>
+<comment pinned="false" h="77" w="328">Set the aspect ratio for the images used when the model was created.</comment>
+<value name="MODEL_ASPECT_RATIO">
+<block type="math_arithmetic" id="QcvRd$,6)8Oy5l-Fo3JE">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="O}#GtpP#U,=^OiPz+563">
+<field name="NUM">18</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="IHa`v$]y5Gw}Rw[%sDI[">
+<field name="NUM">11</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="548kw:o%J6n~KZ`p~%]1">
+<field name="COMMENT">Create a TfodProcessor by calling build.</field>
+<next>
+<block type="variables_set" id="OSPSid-xCavf1!4^2aXU">
+<field name="VAR" id="2(2G$#dr!gUmh_~QL5ZA">myTfodProcessor</field>
+<value name="VALUE">
+<block type="tfodProcessorBuilder_build" id="kI8I`TUYX%.qVtsEsTt0">
+<field name="TFOD_PROCESSOR_BUILDER" id="nN$Hc]Yea=/(:3{Flx89" variabletype="TfodProcessor.Builder">myTfodProcessorBuilder</field>
+</block>
+</value>
+<next>
+<block type="comment" id="w{nzs#L5ZbP.GKW2S`x_">
+<field name="COMMENT">Next, create a VisionPortal.Builder and set attributes related to the camera.</field>
+<next>
+<block type="visionPortalBuilder_create_assign" id="s1^/ZS*LG[dC%CsYcl=%">
+<field name="VISION_PORTAL_BUILDER" id="wx@xgbnS_]b0DQL.08Qg" variabletype="VisionPortal.Builder">myVisionPortalBuilder</field>
+<next>
+<block type="controls_if" id="T`t))DI)e(S6b*Xls7U=">
+<mutation else="1"/>
+<value name="IF0">
+<block type="variables_get" id="Zr+H]wQb_aiB|J+{-0:G">
+<field name="VAR" id="3.)/eLHm(iRl1^Qsq;Hb">USE_WEBCAM</field>
+</block>
+</value>
+<statement name="DO0">
+<block type="visionPortalBuilder_setCamera" id="h;`Yd}]R=F.Fw89p`1N/">
+<field name="VISION_PORTAL_BUILDER" id="wx@xgbnS_]b0DQL.08Qg" variabletype="VisionPortal.Builder">myVisionPortalBuilder</field>
+<comment pinned="false" h="68" w="247">Use a webcam.</comment>
+<value name="CAMERA">
+<shadow type="navigation_webcamName" id="b`AjugjMrzm855@U*q;W">
+<field name="WEBCAM_NAME">Webcam 1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="visionPortalBuilder_setCamera" id="pm=N,.9EB)-Y)[HJlB;-">
+<field name="VISION_PORTAL_BUILDER" id="wx@xgbnS_]b0DQL.08Qg" variabletype="VisionPortal.Builder">myVisionPortalBuilder</field>
+<comment pinned="false" h="56" w="298">Use the device's back camera.</comment>
+<value name="CAMERA">
+<shadow type="navigation_typedEnum_builtinCameraDirection" id="8u8O_}55dptgjBxmKq`9">
+<field name="CAMERA_DIRECTION">BACK</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="comment" id="-QJd~|I/HUP84GR.F=0N">
+<field name="COMMENT">Add myTfodProcessor to the VisionPortal.Builder.</field>
+<next>
+<block type="visionPortalBuilder_addProcessor" id="`A$k?7nl@kd=7y*v@/+-">
+<field name="VISION_PORTAL_BUILDER" id="wx@xgbnS_]b0DQL.08Qg" variabletype="VisionPortal.Builder">myVisionPortalBuilder</field>
+<value name="VISION_PROCESSOR">
+<block type="variables_get" id="KuIL0Tw$FCF,+=+Lq3gD">
+<field name="VAR" id="2(2G$#dr!gUmh_~QL5ZA">myTfodProcessor</field>
+</block>
+</value>
+<next>
+<block type="comment" id="6Q2EYFS^A(u/rVLX*nI}">
+<field name="COMMENT">Create a VisionPortal by calling build.</field>
+<next>
+<block type="variables_set" id="UggZXj@UuhBf97)(oA;m">
+<field name="VAR" id="Xk!_{IPng0#/P|7dx?3N">myVisionPortal</field>
+<value name="VALUE">
+<block type="visionPortalBuilder_build" id="OBOV:tKH!^AaYsI{A$~x">
+<field name="VISION_PORTAL_BUILDER" id="wx@xgbnS_]b0DQL.08Qg" variabletype="VisionPortal.Builder">myVisionPortalBuilder</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="telemetry_addTextData_All" id="8nKd8v-zW;`u5BOb+C%9" x="-1434" y="1115">
+<comment pinned="false" h="100" w="200">Display the position of the center of the detection boundary for the recognition</comment>
+<value name="KEY">
+<shadow type="text" id="_dKJensTqN?qDeXC6vm|">
+<field name="TEXT">key</field>
+</shadow>
+<block type="text" id="}g`_FiJaZ]3s$^FeZvgx">
+<field name="TEXT">- Position</field>
+</block>
+</value>
+<value name="TEXT">
+<shadow type="text" id="#+^2[kj(=_-pPWHzSDN^">
+<field name="TEXT">text</field>
+</shadow>
+<block type="text_join" id="DT/!lFr4vq[1YesUPQ_T">
+<mutation items="3"/>
+<value name="ADD0">
+<block type="misc_formatNumber" id="[3@]m1vvw_m4v9{ed!@E">
+<value name="NUMBER">
+<shadow type="math_number" id="JDE#f3wD%{i_3HX0)mD:">
+<field name="NUM">3.14159265</field>
+</shadow>
+<block type="variables_get" id="PWU+5f]nI6MV`20z_SD:">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+</block>
+</value>
+<value name="PRECISION">
+<shadow type="math_number" id=",)w^tP$rbhT?BIWQ:E_2">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="ADD1">
+<block type="text" id="ZhFl#/Fk+I)t}s)TnQ_?">
+<field name="TEXT">, </field>
+</block>
+</value>
+<value name="ADD2">
+<block type="misc_formatNumber" id="C,GVWvk]6xkx||Jt|!#t">
+<value name="NUMBER">
+<shadow type="math_number" id="`-4k?jGvmE}lx5(o6{9Q">
+<field name="NUM">3.14159265</field>
+</shadow>
+<block type="variables_get" id="FK.8rCC8#Zwx]$t50PtJ">
+<field name="VAR" id="R{3+3{j6;,uRMizwTeH6">y</field>
+</block>
+</value>
+<value name="PRECISION">
+<shadow type="math_number" id="eL+n:x65[BH]goM$ioOf">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="Q+UdE@m8P2B.yiwA.w%$">
+<comment pinned="false" h="100" w="200">Display the size of detection boundary for the recognition</comment>
+<value name="KEY">
+<shadow type="text" id="_dKJensTqN?qDeXC6vm|">
+<field name="TEXT">key</field>
+</shadow>
+<block type="text" id="c7F~1],4bXjo0h].?:7C">
+<field name="TEXT">- Size</field>
+</block>
+</value>
+<value name="TEXT">
+<shadow type="text" id="#+^2[kj(=_-pPWHzSDN^">
+<field name="TEXT">text</field>
+</shadow>
+<block type="text_join" id="o8Gtc?kcbG~`#vx!7ck^">
+<mutation items="3"/>
+<value name="ADD0">
+<block type="misc_formatNumber" id="5AXz%qG~uB4rRHJy-?d!">
+<value name="NUMBER">
+<shadow type="math_number" id="#4u/hnTWMps|sDKAC9G1">
+<field name="NUM">3.14159265</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="F%|Lo.;yf5Od/%EqOuf)">
+<field name="PROP">Width</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="TA34*WE*L([F@%Yk_x*4">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="PRECISION">
+<shadow type="math_number" id=".)=2[zYgs$ngVPyIh)EY">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="ADD1">
+<block type="text" id="okN|sYW[pdiqWcyAv-66">
+<field name="TEXT"> x </field>
+</block>
+</value>
+<value name="ADD2">
+<block type="misc_formatNumber" id="ERN(+zfvvG=u03A%,{g6">
+<value name="NUMBER">
+<shadow type="math_number" id="l^$CWPamTtu$iSgKXrc!">
+<field name="NUM">3.14159265</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="B-6W%AK(jO!ur3t$S!h@">
+<field name="PROP">Height</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="I%pBUv`--i6Yr0iXNPT4">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="PRECISION">
+<shadow type="math_number" id="/p,#N0JOWsst^5Z!{+.)">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+<block type="variables_set" id="tkoR8MqhJB|mii==HBXx" x="-2525" y="1232">
+<field name="VAR" id="h_4q]^+cuMwY?7E#7$Pc">x</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="9tcFbr^OD)(ieS^R(%{)" inline="false">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="Qem;o3zyOo/TB?UYgNr.">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="!sK0EY,5R7e}ONTT$AG5">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="5k:P$((E2+D=.O4{A00w">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="VeL$%e^~N33.uZUiGhUK">
+<field name="PROP">Left</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="89kTVFyI498d3Mlqk$Do">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="/peuJ)ZNE[JkyOvs4LA4">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="ZD([Z9OSab:l*|ZfMWZA">
+<field name="PROP">Right</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="#H/|b#/i9aq2n(;9[6$i">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="HUmc2^ax~%i~|SZfD!Kr">
+<field name="NUM">2</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+<block type="procedures_callnoreturn" id="37;`8u3@,2i|K;Vz,.Je" x="-3448" y="1411">
+<mutation name="MoveTestMiddle2"/>
+</block>
+<block type="variables_set" id="qcXVM!KstPoMrw:q18Fp" x="-2516" y="1425">
+<field name="VAR" id="R{3+3{j6;,uRMizwTeH6">y</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="usxV`d|lwAAg(rR`hoJJ" inline="false">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="y)1NUwKRmeSRDnPx31tA">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="{Y!B`riuVrgTI~B@*v~-">
+<field name="PROP">Top</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="!pM%(0tvuGmPt8On73HP">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="tfodRecognition_getProperty_Number" id="gME}{7MPcASBr3H2sFD%">
+<field name="PROP">Bottom</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="Ll+R_yoUkk*u]q8|9]1d">
+<field name="VAR" id="0(Iv9ie]^GJxK3,fL}G(">myTfodRecognition</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="${Ys[4)NtlVmlf,Z.;}[">
+<field name="NUM">2</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+<block type="procedures_defnoreturn" id="927qlq4x.L,?5Bu.`=uD" x="-3520" y="1536">
+<field name="NAME">MoveTestMiddle2</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_RunMode" id="jJ^9d3s}PO}]F6KD..Ur">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="gP@Ub*A*;3087q#yQ~(~">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="ap9I_1Eo[Y*N#kOd0|ho">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="]G?8]xu2fz1R~8tR,mW!">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="S3RFObqW=4r0da4GRGy_">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="hm(bEu.#/Z.T`tNM`vvE">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="O/oD%pQwWYbRkgOF,!zF">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="u+*YB2|X]x5V*BE97g*9">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="Cm8?mxTIAR|U(bOlguIy">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Xz+sl]9AD!TL2)fpr6yV">
+<field name="NUM">1350</field>
+</shadow>
+</value>
+<next>
+<block type="controls_whileUntil" id="B{yL%NN_|[Cz;Q8AeQY0">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="$c;^iLwR(o~CL:)*cf9:">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="91p2{Sj;9`h_%*TGc!2$">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="j,,1]%vu1Wx3ED)tfQ8u">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="Q`{$7OY9=m*5W]}:dHWM">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="(^-,[*{|RV/}CYwRdN@?">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="u0HX])TI@}Z`0TBlHH;,">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="?$9Wkz4U.U3~4J=dqpS6">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=";r@H8}FfTYY6V!^nfKa+">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=")Xz-,?A2f_%`]Z256LO]">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="ij#Jrv6Q8on`1N6dK77Z">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="KZYih?h$-O:|f^y:!;Ls">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="IU5}SFML;c1kO]+)dB:j">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="%iJ)%JUD=;IvaR+cWkP6">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="j@rt=N!4IQCPiJ~+j+wF">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="y]@Y@iA:KLom-zxh]cg6">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="u7e(t}pZr=Ah+F9sJd@H">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="iebi`7N[$zzBEH(})(sC">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="f_U#W^.B{3/z4s7OvW?q">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="2EKhYkp=cNG@8|cY@?W%">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="z:3iv,$?RQv)dOHGDW=w">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1350</field>
+</shadow>
+<block type="math_arithmetic" id="Z^r^Xlh|NJi^wr_bR@Jt">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="/L4UQVeX1QMfztez)t[]">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="vz5K%C{[_8o:y[${#lTE">
+<field name="NUM">75</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="|g}1BE~bR2c_=U[MFsuP">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="`}){%oO4VVh8W-$OUT6b">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="pF[kJ+Pyg-)qIF~,D,nr">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="(in}LvxCLb~T8Q7tyl1)">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="*,:=#0[K)3En0{6]}hYA">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="U%VvqTLB``nU/!B2V.53">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="U8]LhweM!mN+=MT{EF]*">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="9|m2eUhKT!1mr[x)@oFU">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="4QFw5l58XjX{Pt*2FHLQ">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="WY{qc+^9(|XHt0p0fsur">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="B:~{e#gC.g?NLMIZP9DK">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="283EM^bV[BMqF`~Z=B5a">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="6wZ/1c`o0qI3+pVG78kM">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="u{JG}GguVN_%n}Y_Ctt$">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="5r):t.3Mc0r_h5`oRged">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="05X{ql9S;mNG}~d2(z)m">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="D?/Rraxo%z=Q:]nl8,Fz">
+<value name="MILLISECONDS">
+<shadow type="math_number" id=",@wo(TPcmISqt*-.Veog">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="oJ,:,9K:KPBbR-G5USd3">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="^]z-,#-EQy~2d%HvXDHi">
+<field name="NUM">0.48</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="vI4`=Z5WFBVHcfr_;RSt">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="kWYxLrDubj{^V+}z.STL">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="@eudi4Ho%,N-zsTNe!-`">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="XvmfTx[gqBU!uq8Ywqe4">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="oQ#`Pyr`@w@c@whh;B$c">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="(bkyp!mp02f-]oPW5h?8">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="d2z8i/u0@o+e0_Nvp;_k" x="1085" y="1583">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">StrafeRightDistance</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="].+yI*Ku-6ynO{_5EhbN">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="c1y48(=LhzM5B;$M6`IT">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="5s;xP6eM_/~49NOCtt7[">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1330</field>
+</shadow>
+<block type="math_arithmetic" id="u6|^!QwrWs^JGS+5Q)X)">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="[GI[]Dn^YUeDjkA#6[WP">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="TOUUQnrpa8JvtvDKSy#`">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="vl8Vz`lX$Cc,7P([-Iw]">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="~j*07(eE$Bj~SS[#U6tN">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="EhRD{b.Y;Ac0RF?a=MXT">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="DaOu@Q~2G*EyBQ-!^.pH">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="kJ?`tG3y!pLKUWu-.enu">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="NCa577uOU:26$~B1r2EY">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="UNgR^Q^3iPLk.91o,IHd">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="eh(v/J^v,:L~eJsz^ipv">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="hx7C,;?t#XK`J@f@W4OH">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="seGr)%SDatHvjL{zGD]|">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="*?N3e*}0n%*RzH{9LfqI">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="@@p/me]Ab}d`AD_5Ig^5">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="KbWo!/w]=fK=!Mv4VDBc">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="|x+3c_*_a{c8J)L@4BA9">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="cH#eU_(!G/Vhq!zKFHH!">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="vGK`Ff5u:,sNhQa,30c#">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="!y7(OTakI@RB@Dj^Tf[P" x="2032" y="1580">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">StrafeLeftDistance</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="}aC6)Bxx=,yA8CQ6L;7p">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="RZ7s(9HEne0m]8y]Rl`y">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="~Ml^k/a21Lqz4-cPnlWH">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1330</field>
+</shadow>
+<block type="math_arithmetic" id="f)yTa/LwG/MSGaZ/yetz">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="TrvPr|#(N6Yg/E?e@wWU">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="X-vlcPV#,Ax]j|$q-|ii">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="O*7{]]Y-2#gN6r$OSO@F">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="T(zVFdBudL19^`#dgH?{">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="0z1f!dJWoVJ7f(-0zumA">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="`NuFnE9cB9Ks]_.i0ztp">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="%arC/WJP`@hUzIAon139">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="s/P$GF]Y9c8(uz-2*}a[">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="=/5;AouHHCACXl@feH5t">
+<field name="NUM">-0.4</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="`nb*B|K(vo~Ye%C2FI4V">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="dn2JL6[!G0`9_E*,SAek">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=".Ddii:QoJybfrKrm]}~!">
+<field name="NUM">-0.4</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id=".j!{OsK_=sAP4.{iP6-?">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="b8m{iC08(cGEaAHhMp[_">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="b~.|1?Qf*4S[o/Bl+/j%">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="^Tj#Dng$Y^Uv+%^R8Z|G">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="$7n0v+9XOlRe)()|u3oM">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="5eWYX7t$FtN2;HjLXPe2">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="e0t2)_X$K*}u-aL$vYV[" x="2981" y="1585">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">MoveBackwardDistance</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="Kr,zitPvP-UQ7G~05/nJ">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="q.^F6%5h#zkj!XngdQ8v">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="V@cZ2pe|fGF)sM$26(Io">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1500</field>
+</shadow>
+<block type="math_arithmetic" id="{^.M]uaa(x0j,6D%Ko*T">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="?hACB2D77b}K+],xuixA">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1350</field>
+</shadow>
+<block type="variables_get" id="UaDeF8oKS%5n^sH{w?%k">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="1i]rtYT#gl9XfMzH?)Vn">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="wTlM5e3YM4C+ix=xxVXl">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="H{*z,e5eF;L0L(wwS=]H">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="LcT`JziUQIfky*5~GNs*">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="v7oSj_PK*!FII[IV7kpP">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="LK?indszKY(?Tn+7f0Uc">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="z.q;Lm,8^Rp)=omX;Uf)">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="hs,BVbd_4/v@sX6wYd+O">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="?nka,[a(JUeVpHc=R%ID">
+<field name="NUM">-0.45</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="~!+v.@B7gl/yGX-.9b?Z">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="#gx|+uZ2b}Sf%MGaYZR+">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="VeyxC5^7doK#RaMZIo?F">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="y,Lt|fU/aMNRQS|bDE}f">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="omZN_VXwl7~=pvI9_W4t">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="E5RSAlGtMjQQWfo/ksXZ">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="s(z:B+ezS_+o/p1jkk*+">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="0hj)]aQ,:Z+_jRsHy*Zv" x="3937" y="1620">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">MoveForwardDistance</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="];a/*WyE#t?Uvh@.(oc!">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="FFcX~Nc]OH6R=Sp1Ay!]">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="N.=:yK(s!?6P*3A}jig;">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1500</field>
+</shadow>
+<block type="math_arithmetic" id=".~JzaOtNN38zntmT|{Hb">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id=":r4[.Xra#[2MkIlgM$w;">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1350</field>
+</shadow>
+<block type="variables_get" id="jfF.2uYX{`:Ym3~l?lf[">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="cVlb4_fr2-^;9n4[e82y">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="[kA=2tWItN)%hh%DTp8e">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="D?CE7h19x,$d2%H7u`25">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="la@$5M8L|fZOrswr)HYn">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="x)t6@C@S3l8QU{*BvECI">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="sS,4|A.DE;},$.?69Y!k">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="tRO)8G.IWqTeT:e%f;+0">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="B?pNv183zov!;L]Qe$14">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Mz=CG|xp5g-l4TuxzK7L">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=".oLtO5c6O2##NqJm}3:+">
+<field name="NUM">-0.45</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="d*s)HIkR{km{d?VfsJTK">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="gxpU=*e/[5W.@iOTHUb$">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="r/g=d2)b%~tZxEuJ5?Wv">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="wsz2M0.S,%Vc$B542*w)">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="QTqubj,A6[|_Z$sE#z;G">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="AStrf#PChyCJ^-0c:?fV">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="PIosuba8DBM$|$z]e0L2" x="-1853" y="1936">
+<field name="NAME">redLeft</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="controls_if" id="i$ky;?[.()Y9h3X0U[l}">
+<value name="IF0">
+<block type="logic_compare" id="gHk-xPx4Ge~^~r$8VrOw">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="WRI#higr](hb+|B00*[D">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="!OTrS*=P`mp[{bZSvdv1">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="procedures_callnoreturn" id="Nf+eE1m^@e6|]nm!(kz:">
+<mutation name="MoveTestLeft3"/>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="$m{1cDq;Dv;Vf^`rR{1G" x="4864" y="1613">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">PointTurnRight</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="~?qFj)G7WgPLaX/?31C]">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="qH}iI~@LC=P^4aQC@Y.8">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="_I]H}(;6qd.upkTj?r}R">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1500</field>
+</shadow>
+<block type="math_arithmetic" id="Y|PTQ;8$t-U#4%f1!PC/">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="FMg0B.5+2=VO~zDS}Gas">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="Cn7]i:I*Xzr7P2+ogJ#w">
+<field name="NUM">770</field>
+</shadow>
+<block type="variables_get" id="^W]na?[#VVNCtO%6w7AO">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="x,qOeZ!fnn#Z|2dCo;O~">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="iVM#%_F,R$IMWSGdW~qK">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id=":F[;qF!{+lcDDRA3HM/!">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id=")6Lqzo(-+X6bp={;e#o9">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="AG~X+[_8d+[VG`7,nE;p">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="fGh8V;h*qRCQn;Ws+HG#">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="r-.zN42=/s+4DWR:FCG2">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="$}nIXi2E^!/TUGX9Vd0r">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="G!vW2EXffp8aj75?m_,Z">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="R/o#d8kKfve9hP!Y4ZhI">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Zt.sN)k(,vi#[^k07f1~">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="dTEGXO/8U%a??1g*F_px">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="x0HiKdF-A^tm0A5Pp[$c">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="e+pHTXZ8ou)(MZ:t{0_S">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="V-VOJ/()n#D0([^Aqsos">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="t8sku?j!gj2Hs%WZU^R-">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="xRx47Qsz7bS9nT)*1D8%" x="-1073" y="1929">
+<field name="NAME">redMiddle</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="controls_if" id="D+iY(i@,pYm2/FPKQ(;2">
+<value name="IF0">
+<block type="logic_compare" id="Yj7Urtk4O#$vPZTzt~$:">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="}wg~lo:n/Fk;W]-B%W(U">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="7M{?Th/${1vV)Yg2LTsn">
+<field name="NUM">2</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="procedures_callnoreturn" id="z@MG2m/_Raq9:{;.u;v}">
+<mutation name="MoveTestMiddle"/>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="[RS1_ic?[mArQypbb*-=" x="-346" y="1914">
+<field name="NAME">redRight</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="controls_if" id="XQ0Il/n8v%1:C5F7XWmz">
+<value name="IF0">
+<block type="logic_compare" id="n@?j)k+7BzW/BwA4A4|h">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="N-})|%03d;ZI%k#z~H!H">
+<field name="VAR" id="kK,fU{ynLy~2)|8vRUSF">hatLocation</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="N`;~U/JQvWC%+d1r5|%i">
+<field name="NUM">3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="procedures_callnoreturn" id="I=TMq9s:M#BjF62sP8PK">
+<mutation name="StrafeRightPath"/>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="Do8@N7dIK9lkL6n7o*ho" x="5731" y="1638">
+<mutation>
+<arg name="Distance" varid="LKJp$s*%NDd{(F8CnXnr"/>
+</mutation>
+<field name="NAME">PointTurnLeft</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="r|lgrC?#tX/:*w:NoB!`">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="ex)=LBPb`+;~{Au~;xb:">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="7;*48{V3Msy+w+0PmroJ">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1500</field>
+</shadow>
+<block type="math_arithmetic" id=")nG$jlX]kh{:s^6-9G0T">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="%;RHO-x(~1@Hy{+7t}-Z">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">770</field>
+</shadow>
+<block type="variables_get" id="roUfN9MsJ85)ir||WXEz">
+<field name="VAR" id="LKJp$s*%NDd{(F8CnXnr">Distance</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="wuBK5OU3(0j?OLyeYs{r">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="w3Qmq9D8nbn(wBlFfM_*">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="vnKC/t1|x,f5zvRQ~k*^">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="?UonBgU[qIp`f{F*k|SE">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="3kMXA]L.+SM[eC50%P?Y">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="!4}0),0/c,E;)Q}V0}:;">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="t9PK}^~!qOF*HCF8K`5g">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="ha#skJB*jsqG92d@0^qa">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="{F@.lH(n-lK-hf9F{9Xv">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="qkB%TUah*$OM,bTDfJ#P">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="K[dKO6*h4?q7Bf3@y~Ln">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=":2y-_H*eX~}s)9OHZnuo">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="VfgLRek)7}QpTZ{9|IVi">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="3`N+DL;pyuker(63on[p">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="?+/6g8y,.SSTPyC(x+83">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=").fB)!(rJ(nUO50+alR3">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="@+o(pR+5P?=l0K`4J#Q." x="-2590" y="2106">
+<mutation>
+<arg name="LeftBool" varid="am^ecx|=iFDW;[Hbvii@"/>
+<arg name="SpeedRatio" varid="IXSU$m*oqXR~u;*X^oPl"/>
+</mutation>
+<field name="NAME">Strafe</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="Qa|=A9y^Y;~lBtT;F(vi">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+<value name="VALUE">
+<block type="math_number" id="iop[(ALVQC/xeH]A{|@d">
+<field name="NUM">1</field>
+</block>
+</value>
+<next>
+<block type="controls_if" id="~cq1Jn@$5LpZ+xyLNBMk">
+<value name="IF0">
+<block type="variables_get" id="u9`zjpx{M6@E!4R.25o-">
+<field name="VAR" id="am^ecx|=iFDW;[Hbvii@">LeftBool</field>
+</block>
+</value>
+<statement name="DO0">
+<block type="variables_set" id="zVY+c8|8602FKfh^qZaO">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+<value name="VALUE">
+<block type="math_number" id="7+4c6!F^Che+50qh36l(">
+<field name="NUM">-1</field>
+</block>
+</value>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="xjm?eGRx3CgLe2)Akgs*">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="UZV7}w/tPdu#*E6hj6O}">
+<field name="NUM">-0.45</field>
+</shadow>
+<block type="math_arithmetic" id="mxF/aTb0|IV!i=lv:=gO">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="iyvh3Zg8pIPOos0A{2vG">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="[nQW.P#b_dJBnF`%V9b5">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="uEVO%!(7Ny^}drp*vz0l">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="i|^*Jk{k,HD1X5f,4A(o">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="If@3~r5TB*q4+Sm_Y.UD">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="OP{R7n9JE#Sy.#(ge=Mq">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="nRo%zU7,FXS3iaW:;TCG">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="nmlxd,:icV})L]HB3xkz">
+<field name="NUM">0.425</field>
+</shadow>
+<block type="math_arithmetic" id="d8m8Z,/o0gex5;Z:00O(">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="i.Pb35xyN3Mve;=P#RWh">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="=9Pb!#rK!oW.:`=Qey/=">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="qQC}R.kCtsDDAQW*QKc`">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="./yoI?7XsC*`uM;z4e%2">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="^J}OeIw.Taf?#wnyN;tt">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="8!yGCvzxK19;D4OQRZpm">
+<field name="NUM">0.45</field>
+</shadow>
+<block type="math_arithmetic" id="pUDqzY|@aNC8F~C2}2Z.">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="^#2I$nNB.Tp~*s4!yFFD">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="n~(*46Qk57=3Zb(.[:i{">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="EEH8Qj4br/+ehF=boF5:">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="e|A`FKV8tp2coy*ifVLu">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="hGT9^(0P!*Nc3CBR=x_M">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="Wts_DlXcWZEh}oM)rT+Z">
+<field name="NUM">-0.425</field>
+</shadow>
+<block type="math_arithmetic" id="(G0ou@A/I)J%J^6Rq_6_">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="p_%/Z)4%Sg@)7CS{_YBu">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="xKh%N3;v=BS_8F*ndfz5">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="M4-%1+8dO}MZ[*NFc8%-">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="@!RU(5c1_rhGkW5$.d8J">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="QP|a-H|6rG{^)fy_x]K=" x="-1858" y="2089">
+<field name="NAME">MoveTestLeft3</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_RunMode" id="f4*tKAGQLSZb[tsVPawh">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="j.D9M(iHt7QEhx2|BLfl">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="(S{P9)Hn3]?12h@bJHQm">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="IrV^5y+($y$y35AW+wiO">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="KLOCd4,2e#vc4[ePB}G}">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="b`Y?c3dQSxRu()WaZ,V`">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="9*?+Lj2Wpxkw%Eyp:`Ks">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="_?vN0nqHSC#7C*v?k-]9">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="o_d@NxuI)AcAs1e-$y(t">
+<mutation name="StrafeRightDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="hZal+ZREIMLB$d!w@V(?">
+<field name="NUM">1600</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id=":o*Jy7F-M0^H-LDJhqmd">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="j9Tf-m`{_7%8P[FVj+GP">
+<field name="NUM">100</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="rP^1hHRmh{pa}b}9FC4t">
+<mutation name="MoveForwardDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="$InAv0a9SUNt@]s|cpbJ">
+<field name="NUM">200</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="W+?#7c$ix#w0!-bYvms0">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="S5S[d4Egc{]7eQl=`oJ]">
+<field name="NUM">100</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="8(cMH4m9!JXA[{FuO:sX">
+<mutation name="MoveBackwardDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="S1]uZP|:h?E}Y-6:.MFE">
+<field name="NUM">150</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="}+TNT{Ie-LCa[ZgLU(B2">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="GDRI_B4d]4]oO%{s@.W(">
+<field name="NUM">300</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="=$S_wB^onbEp01b8p,NO">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="*dwA5SQvhgN1Uqw!1Ez_">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="g]TLgGz7-B!#.D%+,.@7">
+<mutation name="PointTurnLeft">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="Rjt)]j509zSC-@S8B(u}">
+<field name="NUM">700</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="`s;F9*/wWog2q;ON-fq;">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="z{3G,g=i{^,o+6VfwR6.">
+<field name="NUM">200</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="HP4W}R~?+PTLluV(_$Q$">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id=":3n|)(D55(JU13vCZH#k">
+<field name="NUM">0.48</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="Sv-*Ts7Z`o.QZOZ`1M(C">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="(Y=`0D#S+lP5mS_?xI4+">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="}Xe}Kqb[7b[.D4T9G+.-">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Q.,??23xv0R`Cv@+)KH`">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="r7A](I$]Km[i7cr1^?Ob">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="+d3yk?$$Nfa;AyYSdvc]">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="jRDe!{_grifLx@;aKTFQ">
+<mutation name="yellowPixelL"/>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="G`v^?;^y)N4np}mvrrJQ" x="-1075" y="2080">
+<field name="NAME">MoveTestMiddle</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_RunMode" id="GmNxY?6M_:fL]d-.@kdH">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="/_[jDA41-|1x~8V/HUB4">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="]JI#ZesZ)g/QCI{yF{rS">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="vS,p:@IUd,gI?Dx_5v?}">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="%]UpN)NR{^49?!kgHwEt">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="}CBl{xo`(.0Wl}]ctiRB">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="[S9^ZmP$^a)GkIv[`(;H">
+<field name="IDENTIFIER">YellowPixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"YellowPixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="RPkwUPWZD{d!Qx48mpCD">
+<field name="NUM">0.9</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="{Y(ehZSErVFPg7Mq@Y}*">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="E#lC%Nw{vlH8iKj|KAJ)">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="$J~j@IRx_.g]]UMq~%o_">
+<mutation name="StrafeRightDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="kry1tk#wU%L-IKL|,%^g">
+<field name="NUM">1800</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="t+x#{C,YSF,z5gSY/0ff">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="7L|aEbX0MxF8ynga|PSy">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="qyO}3NGQ$ET#xU:LDZO$">
+<mutation name="StrafeLeftDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="rdh|io=[{Fz(uXPZu*K(">
+<field name="NUM">350</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="J~V%BL[+UyenXLd#XC=.">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="qhK,SXc/pJ~|pdcMO:`,">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="t}[y/y|{QQ+I9yjW?I;S">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="i3B{}/gE9Ca)9A89~-KH">
+<field name="NUM">0.48</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="NiYRZaIIS$H1|zuY|GgU">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="5@hs:^6Fn/5f9W%DZdC%">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id=",.[nz4BhbZNa]T..XF8!">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="uN,edBU)j3k;tW#j~Ic9">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="Pneh.I?`gUjMMVa=%CT5">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="]-NGHD^TbV)*/eh(UUn5">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="8c*+q~/8x*/-i1(jcoj-">
+<mutation name="MoveBackwardDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="UMc?H1LB}Gw:aI)tGs!P">
+<field name="NUM">1250</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="fQ+$C]qOo++SS_^!YRMo">
+<value name="MILLISECONDS">
+<shadow type="math_number" id=":PnA=ZG$t9%U.vxWtVlM">
+<field name="NUM">250</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id=",PYUDN=|EC!de-sG}9.X">
+<mutation name="PointTurnRight">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="j.U=,-{+0Kiq0rl4C^kK">
+<field name="NUM">920</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="(z^J6Ed2pJ,=X6^HncSC">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="dRdNGzB8Kew4RfFk~E0[">
+<field name="NUM">250</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="kB{4QT$,Cy5%h5W`!^y-">
+<mutation name="StrafeRightDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="Xo?g.1w:gZo~Lp(`9aZA">
+<field name="NUM">200</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="jL7y1-N6Lo%2Cf[W.RUs">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="cI1v0Rmyd|It-AIeadw]">
+<field name="NUM">250</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="*kv(yO.vY;rTTjAp}]wS">
+<mutation name="MoveBackwardDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="l1O0$a54Trjoeq`F^S)Z">
+<field name="NUM">100</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="?Cg;Q!g}}qBzCW_fGfQ%">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="[lP8.Q/l43`HyHB.p:Nw">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="($*D.-z+;}7ZqZ[:iMS$">
+<mutation name="deliverYellowPixel"/>
+<next>
+<block type="linearOpMode_sleep_Number" id=",Qky*{Z6w07Ie~])taAQ">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="U9?ZQ)RhBe}vbZpBaR3M">
+<field name="NUM">700</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="[e{o2Dh|rv(.TC;4Lad~">
+<mutation name="StrafeLeftDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="#JzmNOuvNM?,3%Y/O_c8">
+<field name="NUM">250</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="uu}P|8QEIWy-LpBDgW8N">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="z^y+^str3-%(_yz1`Z/S">
+<field name="NUM">250</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="oT[P5f8lXme70Xd~6iWO">
+<field name="IDENTIFIER">YellowPixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"YellowPixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="x.J;2kg+vB];A7g)oJ(,">
+<field name="NUM">0.2</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="=8f.`]U-=mQ;*?LB~~;}">
+<mutation name="MoveForwardDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="8bEP:DNls-%gi[7CP7T8">
+<field name="NUM">800</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="bG-r(d4V_lO_vhNw:L[E">
+<value name="MILLISECONDS">
+<shadow type="math_number" id=",JjoDjrk~r#AOw}@zRl4">
+<field name="NUM">250</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="e)~.k?_Lp1~fL0rT:p]N">
+<mutation name="StrafeRightDistance">
+<arg name="Distance"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="wiLcYUqxh$({5+|w~GG7">
+<field name="NUM">800</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="n|,5SSRh`yl5`Ow3YidA">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="(g8r1KO$(^pT-QfRl7s{">
+<field name="NUM">250</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id=":{dc(Z;Rd*~,!:Mh{V}{" x="-340" y="2072">
+<field name="NAME">MoveTestRight2</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_RunMode" id="A^Tg.ZxF1o7qzA-wfxK!">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="eQf*x|/$-VrX^(X#g-u`">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="*8vR4G2bmQ-)D_xKW1Ar">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="V{cb}4i.fc]0/O+O[bE~">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="nnV,@GE^)edN8I{xx,L=">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="HqhPp8):|T)$Edpqlx`C">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="/OsO7_^eNl%kQU+sN)!w">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="qgTOD;*WmVu]Q_G}t^6x">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="S?MpZx*5ex`A5]f!H5h/">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="ob7gY-/IWyJ7L?$M[[45">
+<field name="NUM">1490</field>
+</shadow>
+</value>
+<next>
+<block type="controls_whileUntil" id="pde,2/},d3^GQ^TQSu0j">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="Lys./zZVS!O8M,/EsKCk">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="949y^`N@*xv6t?:v#o+L">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="nB*ltdUv:$%,($)WwEZ?">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="PFthA%;;ALJ*D)nVzzs7">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="9$P;.%Sr/s}2}(9O6`vo">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="xyj7#?`7hYYEO9G(h!I8">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="LA7++%1sa`h+[sM$:;`O">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="`O[9iKLvF47;_Z05zkx_">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="J*DiRth4mCLE!Co:9tq@">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="T{(HDO$bE[9B=-;-]A|4">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="KDygQnrR}Y_WAMOY!t;1">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="O+}3mj4OGHHu|-UM!gZ^">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="][!MS3@_Hj$f1$N^(%pO">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="cG}b~tME5{3s#r2j}dd8">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="_T~-qS%ZHdCR`1JaTmFl">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id=".(3CDv%[5iN$JL4H_*C0">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="5/0h/y.k9=:6qO}ZeFkU">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="[iS-h{wZ{!2U]Os@?1`N">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="0D4JV:[m8W*RTeeH`Cfc">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="U7fg){~eJOvCR.B;or})">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="2q{bE-}y6Yw~qe;fq=Be">
+<field name="NUM">700</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="UhDvA1${FM*RJBlT#Qbs">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="={$h~]fWf^fm._qjj#SI">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="controls_whileUntil" id="U=D9_G7q-7AfiZtzv/^x">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="aFirfbIJvHW=HkD(6Spb">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="r|+lf8oaX5ngbD%4%uSY">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="}YeGx5|2^W-E/.SsxX~U">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="aMOan.Wr/4PGjc*wR@^p">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="5#{$qS{$.Q83SInsX`p9">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="X$DT{gV(9bAFgxCbW8(1">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="ADAtLAqL(f8Wk-9Y*vY=">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="__]~QRl3,PC#grw~Hqp8">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="Cj4C+L,-@W/rbJPtcea1">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="zU#{m:cWfmie*{~!CVTj">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="x;lc*Zy1|K)/}8Lf~RS~">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="d*~z^c}N$P,H}qx{)wFC">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="-([/_K@uX4.HFY[Onl3T">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="TY8$S;%WR_WnF.iT80;J">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="0N-i@]){4XjM5?z]D9@s">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="6Z+X7~~oHp{dn24H45A6">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="hNV.2xhO{SBmzGQVAgXE">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="ZBKehl2=gB/!5D}iV.GF">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Y^L{0:-nMd?nwe(rm}*V">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="97Hv/fgsz8:vdK%=J4j=">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="A:8:10.u/`@D$coDr+.$">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="`~,.oNSe#SMh3*XPnu8J">
+<field name="NUM">-0.45</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="jhkRoT~zv}T46!5cBU:.">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="I%awRV{xS6D?c9b!pLww">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="%1#NSJxs~N6:/`,0[1ur">
+<field name="NUM">150</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="VYssn,7LC=:P?Tl{osj+">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="nI!um#:.UGd;xM($)J5+">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="=YFoTr_Kq_!!V^GJD1GY">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="uD+aRbYYUg;+wt51#41g">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="i#]QX#,d]u16d8m_VFh}">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="QULF_!Nlhn[l5VCPQ-e;">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="~wGXq|4Yln;R~m_=D]EA">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="GY_zQ7~RQaMAWuBqu0kV">
+<field name="NUM">0.48</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="~.Nkbrrm_[$(@$Hw4,8t">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="%)$oP-SXqZ6+3flxD_L+">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="+L+N!jB=Ydo?j+iEv!Px">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="@94$75#s|:D]pRPK|UAu">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="6%xGxnIt~5OJf.,l:1c*">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="EWFSn|1go(MAq5+-uga8">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="M#0I10*-sj%IX3ztrYMi" x="2340" y="2125">
+<field name="NAME">StrafeRightPath</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_RunMode" id="i/h_(33,R:Gu`t$#X-C]">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="j?X[2I](AOGV1Z839{ju">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="prnZR$FCIHB?9qGOaJ41">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="!^{NkdgJ]m28bHsmwk*A">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="yZeaw]L#fMO3btkoVWh$">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="nDpqDGwJ?[jBqZ,p;.{7">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="sJ3Ru0i^.Z./v,|iv$1o">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="u,?y./Au+NSje]FsPY5Z">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="IjNbmMr99~5v(utv+.4B">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="LWKjA?LvONN^?sjJY^:Q">
+<field name="NUM">800</field>
+</shadow>
+</value>
+<next>
+<block type="controls_whileUntil" id="yuoU[coxi21u;!~6BVXb">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="VI$#+1#1N^!!TzfOsKfx">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="B]s4XN:Y.WV1Seqt+WTJ">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="v#398e_;3vQz2Qctn9M$">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="cS/P4hVwus12XZd:.?$$">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Y:}XfkPndy1lz,c)gn9O">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="!/zR.,a;INL*YyDBF[Cj">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="zp{Wkw({NlYc`[dsBd-b">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="cGg_Z+8ao_8.zj(A2~z3">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="hcn[P^djGrx1S-$/T%%o">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="@{.Z.|p44fdR`4YZq~GM">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="LzUL!bstV}wO}~wj74X:">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="B|Uu[v~eS3c,riew^A!z">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="5Pz3(iH|W!K1MaX`u@/7">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="hTU.Dfn(ne.90C3My*To">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="{G-tHr}P7g@[c-0NO8^c">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id=";+~lRE:j_sT921yz4K/N">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="+KTD|K8Coq9y5QSjA]xT">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="5EuWPCie#wIODyJ}TsjE">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="~-|Q)Z|pg`mJd33^uzO8">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="J=?qv~bxjK#=*j2eIH{H">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="`!YN:MNdkRt]AR==fj3J">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="GHNv,`wfLLTZa6V;l=5)">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="t{81-Boye_A#9jx(^4cE">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="9_JQTd[zau7Bh6y$JqbK">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="OoS)SCDgg3:P2E%W*uUh">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="Fx8Rh*?pZoBeD;D1y|.w">
+<field name="NUM">50</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="bm:I;%4^Ji~?=v.{2vAN">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="+}KUp{4[3xsundUdlv9p">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id=";LN*dH8n#8PqVyWu5*$)">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="[R.[p%[mJmJ!.POhRy1h">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="!$g8zZzw8^`Ri-VX}$/N">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="r;lttPX@?1t/%S6.:PzW">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="(hVLn*%.)+.z@aS-V`1y">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="vC}LXEw:re#h`K*_GrG0">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="%#qoSvx+Q%r_FT|yUaaH">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="ACvJ]ob`T(rfy|62$fyl">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="U)c^C=)?cN{qy6foz4Tq">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="t[0meL{J$w9/N{S.%Uj:">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="8@kY|IoN*u:y3e+#?LDM">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="U${b0_8|y8?C0.ic_CLS">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=";NO+W4FB{2#.MPo+ZqOv">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="6.58P,,My|$.]09`pA8g">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="=k[7Ihh}#A~J%`5n9ZN)">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="I2hAm-4H;O7c5_W=]V;}">
+<field name="NUM">200</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="p93hL*NG]IB3bhd;pLtC">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="d~[L=V{Aj(su%!Xmur:7">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id=",Ltf{3H)%:YjUY4|r_X9">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="mtv9zdH4v*Aev[ZV%J+N">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="GfSV:{6Wtc.TmOH7F#)V">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="[Y()`tC(U`X?L$^!:E9Z">
+<field name="NUM">500</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="Br:*hz8BP#:NDIXuyRrW">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="%^aw?{sCi.Dt|W#Ps.^a">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="!-^o.V)g3C``Iz@0R}sW">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id=".P8+N.Zwx#/[Dg=Exth%">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="ydRzO:c`@UFyIRI.FZ06">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="h?HE4j`17gxUC6PSoV^f">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="tXGH0Wdx1.qaR|6f80mG">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Ru||h_QR)yJ9N$Ei9zbq">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="7rqlM;QNc;3Y14^A4P[6">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="P-)NYjHpM;~Xft99+[fg">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="]O)eD~or)4m-ovo_cxGM">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="ej0qWKh,BXWoUiB3%t6E">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="KW[LMbiposW6IXv](t/q">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="04s9q1crH_F!KL~g[2}]">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="h1J4Khyj029lg=?B5Zui">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="Z^eGbSZsO[.`%)Eo|OVM">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="va}o8anDT(Zvy8-+gtFI">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="pkOLH;2HOK~BrKT@v9lL">
+<field name="NUM">200</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="5pTwV%!:{eUp8Cs@aesQ">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="u!;7myHk=*ASiExlkr?7">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="WMcryJjr=s)~f1$*gHt$">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="0QvA!dLt[mz`RvAB@1TL">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="P/cU|qfb]knEMV?jFS,1">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="wJ2h]XsUq}^t|{GoA?:+">
+<field name="NUM">300</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="e5/cKz6+BXeJeMh_e?*=">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="]PI1sGPEm=QUL]=)bg:x">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="-]1YK3t`lv^59*Ry,K9y">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="8~;^*vt=Nlj*i?YbJ4:|">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="S?hmZu[iR32(vGC;`/~n">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=");z%]9=:{@+e#yt;y.1)">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="RrL0C`tFI0pQ(,d~{]TE">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="T4h9GY.9skILJ{Zwq6rl">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=")_aA6]g;C|G[tm+C[bW=">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="bO6uDKmd;TTwR{WP;k6Z">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="qlH/:iDq{D?-z~Z^ELW{">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="F4rAd)Uk:ITK;4Ux`pD/">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="8NxHJEZ#L/sTgaT/B02T">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="1I42_FRi;aQF`T]pQ0Be">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="os4Y.Hdpje(?O-*4!,Sx">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="4$@~IV4G[YX8[?/!2N#F">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="+`|i`#pz=]]}bjy+I|l6">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="B#Xdnovmg8$_U.g{F}}m">
+<field name="NUM">200</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="]QAQQk62-?ESkkCIRXUk">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="88pZ2ztAIf3fuJO9+jAK">
+<field name="NUM">0.48</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="0px?x@(G$SC=Wnr1+urN">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="D[uF^5k#8!b0@:b5%k=l">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id=")p5FD227d~X~bwV2w`Zi">
+<field name="IDENTIFIER">PurplePixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"PurplePixel"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="7^NG{FQhyzUGklW*|E7/">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="l]-a[{TO3;n)0F*ZQ8{m">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="kT;{pqMnC6%I:+3B/M)D">
+<field name="NUM">1500</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="O*aRrdVf[Jqz,=:{q^;d" disabled="true" x="-2612" y="2510">
+<mutation>
+<arg name="RightBool" varid="Pha4XzzRk@LnI~5Ih_~b"/>
+<arg name="SpeedRatio" varid="IXSU$m*oqXR~u;*X^oPl"/>
+</mutation>
+<field name="NAME">Strafe2</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="I-~IaddLy;MNNdwHz@{t">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+<value name="VALUE">
+<block type="math_number" id="`k9h70]Cfx!cFb3%FTDU">
+<field name="NUM">1</field>
+</block>
+</value>
+<next>
+<block type="controls_if" id="8~Tjh}^EkLkGu3AZ[{!o">
+<value name="IF0">
+<block type="variables_get" id="_5NDBgu~[]a/pPm%ZYA/">
+<field name="VAR" id="Pha4XzzRk@LnI~5Ih_~b">RightBool</field>
+</block>
+</value>
+<statement name="DO0">
+<block type="variables_set" id="@zA}7gs`fJ,,j8G;)-57">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+<value name="VALUE">
+<block type="math_number" id="xPq^_qSF_T=26)#8W,oS">
+<field name="NUM">-1</field>
+</block>
+</value>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id=";1An[qQb1;?Nr^XBfXK[">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number">
+<field name="NUM">-0.45</field>
+</shadow>
+<block type="math_arithmetic" id="):F199M*zrt;gE.dy#(h">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="PU=aC|^)NQz:rp5Ng#:/">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="uZa(UC*KpH{WPQJ9rl!{">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="55gl[GU0qU2ceJHgK3h-">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="b5AZ$dnc2qKt;F62Aqu!">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number">
+<field name="NUM">0.425</field>
+</shadow>
+<block type="math_arithmetic" id="D;Y+y!acCC4P34d#r+sf">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="fffw:0es4N$15?2)H8r;">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="J}tMrQ2`bje@+LzSQS~@">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="*Zv3^/EJnW44dj=zz*Z;">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="zC:[]*t@()Jz!a+b(?^S">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="18e[/7(wNDk,!1x;!)Vr">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number">
+<field name="NUM">0.45</field>
+</shadow>
+<block type="math_arithmetic" id="/#?VRl{ixoXP`)HNde+w">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="pVVNWI}7Q:oLIJ-u)gWO">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="=*)GHmrM@KHa,rPw{Zt_">
+<field name="NUM">-0.45</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="@j-WFvR,uHzO+N!KwuiB">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="Gn?|4W{zpqMd?po|1}ov">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number">
+<field name="NUM">-0.425</field>
+</shadow>
+<block type="math_arithmetic" id="|LN}FeXMFjS}P)l)d{Is">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="fD4W6dl/S*QjM|K=^MMj">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="CQKfZTZ%4lF18=a_|DPJ">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="9ro3gc2dmEh4bU-C59|T">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="v,7=sSqQFj}=j06TO3pZ">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_callnoreturn" id="3(k?u(2EWLq7]~VA-yWy" x="-2806" y="2854">
+<mutation name="Strafe">
+<arg name="LeftBool"/>
+<arg name="SpeedRatio"/>
+</mutation>
+<value name="ARG0">
+<block type="logic_boolean" id="yC.n.3l}[CyVK_}hF+tT">
+<field name="BOOL">FALSE</field>
+</block>
+</value>
+<value name="ARG1">
+<block type="math_number" id="Fdp~x8bR)w8D9N6/dF,8">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+<block type="dcMotor_setDualProperty_Number" id="D1G]HG2QUA./?UpxkJ/h" x="-2686" y="2960">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number">
+<field name="NUM">-0.45</field>
+</shadow>
+<block type="math_arithmetic" id="{@8(@7c-%g[ou(4r;7lc">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="/33mDIN5{L%2_^8dqt{a">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="!dPHe|SkFtEcVp%)#-Ol">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="7$8u^a984Q?R9Z$|L23}">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="Df,WX[:tHDa/{LM46rXm">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number">
+<field name="NUM">0.425</field>
+</shadow>
+<block type="math_arithmetic" id="bbFVnlsgy~FfKPYjfrcm">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="cex)@9}(936B]cnLW8W`">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="C/*a6v944-sG7m(dlIP)">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="Ni8](c;a?ZnKh~$l{)Be">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="91:q~5lG{G@6bU*[X=uO">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="wl_%CD7w{Wf0|Y(S^82Y">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number">
+<field name="NUM">0.45</field>
+</shadow>
+<block type="math_arithmetic" id="C8x85p$^wn|j2;A8Jj=@">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="3TL{@l-PO~-%Z?WRR)=3">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="?S6%eZLszOr!WP_;h(%+">
+<field name="NUM">-0.45</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="/zbeJi9tO.G.RG;-.vKT">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="wX-M4dT~w`%7SCEfWuDT">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number">
+<field name="NUM">-0.425</field>
+</shadow>
+<block type="math_arithmetic" id="mM.,qfG-f!*|,)Hs=C[u">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="31oB{k8)R)e.qK{)hds4">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="KMd^}Z-zFrqt!,jP96O;">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="u~*e1LQS)E9S;RHvU8nh">
+<field name="VAR" id="IXSU$m*oqXR~u;*X^oPl">SpeedRatio</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="[[@{gkSH=`lef%s(M9%V">
+<field name="VAR" id="GbGppX|Gc6.D!Jd+GUWr">Direction</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+<block type="variables_set" id="NKCS`Zaq3fP,u%43d7Oy" x="-1845" y="2984">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="7~C5{0|1j8:Zy[iPlx;5">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="?Xh=$LtsB1AI:O:GRC*G">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="@4oAJ.v0v6LQ,5+zEEz-">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="VA1Da2h(HlEv*$Qs+hvP">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="tF:tv2X,3h3~GWk;brw~">
+<field name="NUM">700</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="M6QOd=U[akSEl77FU^]/">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="/m*M/9R2?eB}@V*LU-uW">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="wfC;qk7`ZkLO9wFl0QQi">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="SyOi?hEkm`?8sSj*G@/s">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="*|^u#)`g_d.!)-qX*9PF">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="DT|,+OqQ$OmaSdNF:~S?">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="^MhiN=!uvEg=M/F$:IS;">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="nR8d%BWe4+uo`AlsLj+c">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="0pLJon!KabE}-w8{J)f]">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="j@x}b@fR;^%oS)Z~6~{]">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="/D/OtfA4}::r$g/Mqn^$">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="8YPIM.`*nTjHd_B5^]@*">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="ranE8txl%$o(nY-U1Upu">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id=".KNpEeCH3r!yxJRHxn=e">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="QU=nG[#n7igpeUOFlaRT">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="b*EQoX9{%.:tG7XJ5Tx1">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="dcMotor_setDualProperty_Number" id="NLP:,px`?lesL,kGvN_H" x="-2667" y="3256">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">backLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">frontLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"backLeftMotor","IDENTIFIER2":"frontLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Fb6JMW?Y)tS!i2t6EpqT">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="1D+swfQM_!n0QO1w~^xo">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="d?796Lo6JJ(HSSU!HQ79">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">backRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">frontRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"backRightMotor","IDENTIFIER2":"frontRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="PHSXjZMi;8-*W8F~I]pJ">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="#|uEIa1.T6S9h}5,Fduc">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="procedures_defnoreturn" id="qa?s8AEZ[Y!a#_ZanYwJ" x="-2459" y="3246">
+<field name="NAME">yellowPixelLift</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+</block>
+<block type="procedures_defnoreturn" id="d;;8sI;q3dq7VEeTiGrT" x="-2240" y="3313">
+<field name="NAME">yellowPixelL</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setDualProperty_Number" id="CO`3q`@ba{A1VDHg3f_?">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="bT|H%4I/p~mZR6#n?]n*">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="1KTF|_LmnStKUjbKZZBk">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="_d8jg+6XwA.8A1Y_0+p^">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="cm[l?}s0d?c3f82`rK)}">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="+34*FAn2AEc55XBK.m`$">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="R:z{sxWtRX{]B3jSEatq">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="z^i#@1n]NcN2,}.UNbqz">
+<field name="NUM">1900</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Hew0dr8@;,!p?kGs$1Hm">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="$29bIIs`0PW0~NXRoyAY">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="5+Z!VcC@tmd_w|8L9$C@">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="JdM-F9DnXfy*N~|?#vaR">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="7$Ap$/RhDNa2CW@.PPcM">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="S0[I)-|x9(=oGwNxtjDe">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="TQMv/:c:;-,%2|z3Gp[@">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="U?Bnc{Aq+bD`NPEtl=}W">
+<field name="NUM">2100</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Znr=V}wa{8hP*38jex4M">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="V,1`*yk/z{d~rsnYIH6A">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="C~X8BShA@Ga*ck~2-sZ)">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id=".mn`Yr]#GC#K;$QRs/:H">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="D(FR=raQyOuj?+{:%/k~">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="iK)8cCV+*TF;HU-vCC;m">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="dcMotor_setDualProperty_Number" id="p[vnU)x}H%/l(ru?lDs." x="-2678" y="3562">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=".*r?mBr#!wjq5F?Zdc5{">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="on1Ng!D#oG-QS^@YEaL!">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="50-v^~?pyGGpj6go`yS{">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="g?WDCHMj9]c}?%}ct;|~">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="?0Sz|kW|MFd@L._V*p53">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="dcMotor_setProperty_Number" id="M^cb8Wn}:DdNk0X]`bKb" x="-2704" y="3889">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="*g48rHs,.~#D04::{bUG">
+<field name="NUM">1330</field>
+</shadow>
+</value>
+<next>
+<block type="controls_whileUntil" id="K;jkeA~/ioM*|L)ep0Sq">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="~^$Bih}hF^#-*}p@z?l?">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="BzCTx:H{WWF{0|0r]bcP">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="hhI:?K7-8KIx9@;T;^GL">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="t]pD7HDf(8P]%:z=j;4%">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="ahSf~4MKFDm$cGi-+Ov+">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="}+MkbiX0GgT=KMaya!]2">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="?v/c2LOl2=Q=jae;@4av">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=".gf[D{UR`w}f.uj`*uyr">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="{eOk;z/PVc#ja~sJNXMy">
+<field name="NUM">0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="6B(7:g8JoA[OFuh*|?!G">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="{xjepuV],-94qK[}8otC">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="!?^aG6M%hTTdn85r[,~[">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Ea]oMI+GflzXnmvqu9;p">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="2=C0~_jKC/)KT#i:G5R;">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="DgI#=@O`fZ(:TLKovnmL">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="Ldjyny35t3H:U%^l*f?U">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="TIq#!Ag!![Jwth}AWDko">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="KBCVDdJ?D+SwWBF^sfIg">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1380</field>
+</shadow>
+<block type="math_arithmetic" id="Pg/!daw;/BW;qD`[l)-g">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="-B!aMiJhb)m.kycY%sh6">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="xz)$0ZUaMK#Z.!BWY.ql">
+<field name="NUM">850</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="yWZui8c5:~?5lSkuVW!U">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="qob;UKEAvZ08z}K@WPWR">
+<field name="NUM">200</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="variables_set" id="4IOV_5eK7/w;ylSxh400" x="227" y="4023">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+<value name="VALUE">
+<block type="dcMotor_getProperty_Number" id="%aq;$}W=LdBv#wUM7WJm">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="]oo=|$0:7(!-(Jqey_wv">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1350</field>
+</shadow>
+<block type="math_arithmetic" id="F/qBgB!j5gWd5hu|SLS(">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="Ja4VwYevjbA^fXj6}bM9">
+<field name="VAR" id="B;D82i9BgZ0UzB$@DwE=">BackRightEncoderCancel</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="r{E($6ea)y^C6fTiG=dz">
+<field name="NUM">300</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="|u`ZGubKQLI1w}aQ1gul">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_compare" id="njOEg|-%`p9+Xv_(H@Ls">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="^WRdXmE-kgaOW.];y;S3">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_getProperty_Number" id="tD_a*]nk~_j5E^?gUR^^">
+<field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+<field name="PROP">TargetPosition</field>
+<data>{"IDENTIFIER":"backRightMotor"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="#@S3T3I,?7[YM=H?5Y?A">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="7hP9va_ussXt5YTHAQg]">
+<field name="NUM">0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=";6GP)/1!%i21N3*SARB~">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="U._hpMAWSvK1*_*g{yCP">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="~GDK*WuJ2S-Ew+/04w8i">
+<field name="NUM">-0.49</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="^#[^-br5oim~ECt3;vnO">
+<field name="NUM">-0.425</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="V;$12.aM^Us/dqzW%AV+">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontRightMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backRightMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontRightMotor","IDENTIFIER2":"backRightMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="d%^Wy4Df?*(BEX$`7I^S">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="$$]Jy)dM{b1RYlb;|DUE">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="l[c0PyN%joY-)QfF^+{P">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">frontLeftMotorAsDcMotor</field>
+<field name="IDENTIFIER2">backLeftMotorAsDcMotor</field>
+<data>{"IDENTIFIER1":"frontLeftMotor","IDENTIFIER2":"backLeftMotor"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="os_Xc,t2H@(CO+KaK(yl">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="JqE5if;H8wxlc~9im(!1">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="procedures_defnoreturn" id="j=U0q._=)f|q}}CYS4T." x="-429" y="5050">
+<field name="NAME">deliverYellowPixel</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="variables_set" id="cMm`E#wJ^0$;eNnl,Wt.">
+<field name="VAR" id="+|n,$fpg^S]kxk6GXl$T">i</field>
+<value name="VALUE">
+<block type="math_number" id="=u:?`e2S|DMZa^S]g))|">
+<field name="NUM">0.3</field>
+</block>
+</value>
+<next>
+<block type="controls_for" id="cyI9?-*hcH#}kCwE.7!}">
+<field name="VAR" id="+|n,$fpg^S]kxk6GXl$T">i</field>
+<value name="FROM">
+<shadow type="math_number" id="tc8jx71zWOzT,.h_xSg9">
+<field name="NUM">0.9</field>
+</shadow>
+</value>
+<value name="TO">
+<shadow type="math_number" id="YeZ5`_(kZ?vhNv(w;#jP">
+<field name="NUM">0.56</field>
+</shadow>
+</value>
+<value name="BY">
+<shadow type="math_number" id="W:uRBo)5K41Bl9oU;.F@">
+<field name="NUM">0.001</field>
+</shadow>
+</value>
+<statement name="DO">
+<block type="servo_setProperty_Number" id="2KeEu@fEL%5d!B8lru=T">
+<field name="IDENTIFIER">YellowPixelAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"YellowPixel"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">0.3</field>
+</shadow>
+<block type="variables_get" id=";D%7]bOTaSilJQ*y/;%l">
+<field name="VAR" id="+|n,$fpg^S]kxk6GXl$T">i</field>
+</block>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml><?xml version='1.0' encoding='UTF-8' standalone='yes' ?><Extra><OpModeMeta flavor="AUTONOMOUS" group="" autoTransition="POVdrive" /><Enabled value="false" /></Extra>

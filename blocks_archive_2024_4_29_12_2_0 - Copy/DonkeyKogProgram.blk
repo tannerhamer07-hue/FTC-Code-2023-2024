@@ -1,0 +1,3363 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id="tcZ#_a=IT`]6)sFw)k*0">orentation</variable>
+<variable id="2)rB?emBnRHYM-_U#_vL">forwardPowerSet</variable>
+<variable id="T6;V2FgU_uou;=7ui]TR">strafePowerSet</variable>
+<variable id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</variable>
+<variable id="5gKEIF:)!eQwk%pBbaI}">strafePower</variable>
+<variable id="GeaL)L-T3{qe+$?9fZ)V">turnPower</variable>
+</variables>
+<block type="procedures_defnoreturn" id="}?MjPTn`#cG0}V5~=Geo" x="1254" y="-1834">
+<field name="NAME">setAllMotorsForward</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Direction" id="wEGY_z|ATIM+Yt}X#?S9">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="O{cCqB-JLZ5VDwC9}Z%y">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="?8%oDc^UIX+^%[KsV9so">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="LUtq(Q/B,RjP@Fq!bRB;">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id=".O2TnUy}}U}4~dXG1PQt">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="kDBPI/hz.8v-%0,)Z.VO">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="@mVR*UI7?bJ6qj):#%Ry">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id=".=D4p-*Wo%s2$s-iz-0p">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="MTTl)%Agn;kBe/JNlmCL" x="1260" y="-1594">
+<field name="NAME">initializ</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="imu_initialize" id="{lCoh9yeFOAJGFPxu@nG">
+<field name="IDENTIFIER">imuAsIMU</field>
+<comment pinned="false" h="120" w="250">Initializes the IMU with non-default settings. To use this block, plug one of the "new IMU.Parameters" blocks into the parameters socket.</comment>
+<data>{"IDENTIFIER":"imu"}</data>
+<value name="PARAMETERS">
+<block type="imuParameters_create" id=")NBF-2bSo*e0.iTqC$cI">
+<comment pinned="false" h="150" w="325">Creates a Parameters object for use with an IMU in a REV Robotics Control Hub or Expansion Hub, specifying the hub's orientation on the robot via the direction that the REV Robotics logo is facing and the direction that the USB ports are facing.</comment>
+<value name="IMU_ORIENTATION_ON_ROBOT">
+<block type="revHubOrientationOnRobot_create1" id=")y(9}`B=Pqb+1!xi2J|Y">
+<value name="LOGO_FACING_DIRECTION">
+<shadow type="revHubOrientationOnRobot_typedEnum_logoFacingDirection" id="Vp|3o3d*tsOET.7TfH_R">
+<field name="LOGO_FACING_DIRECTION">LEFT</field>
+</shadow>
+</value>
+<value name="USB_FACING_DIRECTION">
+<shadow type="revHubOrientationOnRobot_typedEnum_usbFacingDirection" id="35X}qB4Pd(ZSIdLm9@GY">
+<field name="USB_FACING_DIRECTION">BACKWARD</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="imu_resetYaw" id="H3-0fcb;u1!zUSFkcr{P">
+<field name="IDENTIFIER">imuAsIMU</field>
+<data>{"IDENTIFIER":"imu"}</data>
+<next>
+<block type="servo_setProperty_Number" id="!$vt:s_1Tz(L@J#s7NlL">
+<field name="IDENTIFIER">purplePixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"purplePixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="(LeuLrk=r[pGLh:C)^c1">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="1698-dqBy.f3h*js;/7U">
+<field name="IDENTIFIER">yellowPixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"yellowPixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="m;8M48.qUPq{,ybMZ|3D">
+<field name="NUM">0.65</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="-zwpJ]2D{bY3rV@.iFb~">
+<field name="IDENTIFIER">depositArmMotorAsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"depositArmMotor"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="CBgVo#f5jSB**LGR41/H">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="zLP}5wAq9TRO[B=*L58f">
+<field name="IDENTIFIER">servo1blackAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo1(black)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="62Vk`^X6`-wJ|X@VV}@c">
+<field name="NUM">0.35</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="@Rgf[pmnhA#2}Mt0OWcT">
+<field name="IDENTIFIER">servo2whiteAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo2(white)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="C`K]Y@;gYkd]Doh.08vT">
+<field name="NUM">0.335</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="E=)r(;HMh$`gAfb6.hKB">
+<field name="IDENTIFIER">airplaneServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"airplaneServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id=",Fna]55b|yWvgx@wB!$E">
+<field name="NUM">0.45</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="#UqQzX8^Dx`IRuLm]N!z">
+<field name="IDENTIFIER">airPlaneClampServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"airPlaneClampServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="#g`^q*CeL=)3fumWIK~@">
+<field name="NUM">0.04</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="I^h7:HOPWBq~G@%fNyMh" x="2352" y="-1604">
+<field name="NAME">CoolDrive</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Direction" id="II`Uj1x`wf-xJ~v~bMu+">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="ILWV|6CvLUXM0y$,Uk(d">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="qSYfj#Dj+dDVRoy,m^@S">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="j.1h?FZsbaSsnOOJW;Co">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="xa4L(9yd:NaQ/0(h^zO9">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="S1pzb4obgqCJAPL@rLm[">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="-~CU.l7khn:S66s@O1A3">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="6eYh9-7+y5^~;~5z{y]i">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="wzw5Wf#zj:_K)qmvH:+1">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="BuxwVt8v^yYD*D]kK+B[">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="XiN7`7H0C0LI:S!0?X9S">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id=";4Q/Y`hDn`!Cr=s(vA*6">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="RCK`bB7TC+^1dcZj5[?/">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="o^=Zr]QvQ4w-9D5PhoEy">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="upa6-wsB8vabK?/*Geyx">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="ZntP%s~aqeP%r}T]/Hgw">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="a:b7[{E2I+D^P,EN55SM">
+<field name="VAR" id="tcZ#_a=IT`]6)sFw)k*0">orentation</field>
+<value name="VALUE">
+<block type="math_number" id="3_AI%2ju/u1rfxzMInZg">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="ij~MUkN[fSs+0Ls:5.T(">
+<field name="VAR" id="2)rB?emBnRHYM-_U#_vL">forwardPowerSet</field>
+<value name="VALUE">
+<block type="math_single" id="H.LJ;$W6k956iv0/0NPz">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="6]L1)I6(|xc%G,V2/uj-">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="c;B?VkS$@?JxjihAUU]o">
+<field name="VAR" id="T6;V2FgU_uou;=7ui]TR">strafePowerSet</field>
+<value name="VALUE">
+<block type="gamepad_getProperty_Number" id="_b]1Rm39:aki|{G(Bc,T">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<next>
+<block type="variables_set" id="SyP}gi/Jg[(en2glxU{L">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="S]u{;?RAh](M$(~3ddDw">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id=",pEq.9tm`{w^ENia,Mmf">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id=";qxr5b!z)Qg1]1W4*pTP">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="O%JMSJW~_7r^82od_9Im">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="7{(~jtUZ]|#}kLJk;x`d">
+<field name="VAR" id="2)rB?emBnRHYM-_U#_vL">forwardPowerSet</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="?deG3@=@iB3+*)oV8a#H">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_trig" id="tx|6!SIyG1IXR-qgeBHk">
+<field name="OP">COS</field>
+<value name="NUM">
+<shadow type="math_number" id="vrF}U}Y=Ss%{P|Yq8L,[">
+<field name="NUM">45</field>
+</shadow>
+<block type="variables_get" id="9sO@TTsofF+cGV!dVby5">
+<field name="VAR" id="tcZ#_a=IT`]6)sFw)k*0">orentation</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="9wn^e6S+l*ie!2d2w^1J">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="hieD,ggP2#aHX]SNQXb6">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="?d+nVpO7XXuHdF[Tu(ID">
+<field name="VAR" id="T6;V2FgU_uou;=7ui]TR">strafePowerSet</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="vR=TNf|w9OdllR^W.CkH">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_trig" id="llX9i]2%,ibmHI_j0`O9">
+<field name="OP">SIN</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">45</field>
+</shadow>
+<block type="variables_get" id="TTcvh|ltAE+Trq3+2b#c">
+<field name="VAR" id="tcZ#_a=IT`]6)sFw)k*0">orentation</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="709f1JTz4doh{|-z.HDG">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="tNH@k9Vc@(H#H`mUnH4T">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="|7}9{D5)BW%-km0@i(-Y">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="$1)gymHCs.]#geR;|kVu">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="zU(1*rGl}/DK4ov8^,`h">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="6ty#3a^^:SpAOah^B@w3">
+<field name="VAR" id="T6;V2FgU_uou;=7ui]TR">strafePowerSet</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="Bx5cUt|Vz8(LQErH~4OT">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_trig" id="4?xr8L+:OW@~FY`Ol,sU">
+<field name="OP">COS</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">45</field>
+</shadow>
+<block type="variables_get" id="Ve%#sxAK2_1qxLMI~F[[">
+<field name="VAR" id="tcZ#_a=IT`]6)sFw)k*0">orentation</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="bqg[Pxma1-v0L,gAj?6)">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="q.(LqYeSPtJ3)^bB~%RP">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="?VbKar.qPyNsG.chETGp">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="fZf0hcqzvl,:S@nx+C+q">
+<field name="VAR" id="2)rB?emBnRHYM-_U#_vL">forwardPowerSet</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="Mc8;16T9N}*%veZ#RHiL">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_trig" id="v82_a[%]lkmlVS-gw8wB">
+<field name="OP">SIN</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">45</field>
+</shadow>
+<block type="variables_get" id="+Vl8,DYWkoy~+hgY0!`[">
+<field name="VAR" id="tcZ#_a=IT`]6)sFw)k*0">orentation</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="?9!Z(}YY066KdY[DSkDn">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+<value name="VALUE">
+<block type="gamepad_getProperty_Number" id="m/9,fWWl{P+d0nw$~.fX">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<next>
+<block type="controls_if" id="6l.-;$/Jo56ER:Hzvt-i">
+<mutation else="1"/>
+<value name="IF0">
+<block type="logic_operation" id="i$s-H426=onZ1E|F)a#]">
+<field name="OP">OR</field>
+<value name="A">
+<block type="logic_compare" id="AhieslrnH=KUb*9Z?KWH">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="Y!{[^BDhitp^Pmy_[B(}">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="7I1GC|4(fXwWF(Pkm57@">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="JpK@*rC~Y:1xR`5%m?^k">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="}9VQGkFS]%O@p];d.j+w">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_operation" id="$+nGrU~];B#%j%1FwJzt">
+<field name="OP">OR</field>
+<value name="A">
+<block type="logic_compare" id="K_z;Mti.sBer5auJTdHG">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="TOs%xJT(BRJxz;H2|hC/">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="{B-u62?RTCTvFeu[2e$U">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="k!$GBFWW)TLdYZ(Po`W]">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="1]8PEu=@yKKy$z/u1DmS">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_compare" id="FaKzs^mp#zTvaQX,$pHE">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="G#O%~ku^sjO=Hltihu8p">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="d(8?dJKG3NrLb)y88jiQ">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="}-O$CN}O29qZ]pstBA$3">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="6~fHpRWv],Cho#gGj`wN">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="`Ny!5MlVGA]L;/S]Kej$">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="q:zV$$2z^dD$27o^mu@O">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="@l7-%3.FH+Aym)tNXvW6">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="/McOYQwEn]X,@qV^Vrx~">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="/8D]fMZ}th7b:xF#{WME">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="#!:p+`L|khUKr_p7,jrk">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="vluaxn~0}9ui+FpZGOZ#">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="$XSet}Oy$qkYx($OZD$*">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="t}Oz8F|i}Qpa8E|+Oo{(">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="W9-B$?/Bn!pI{L3sqP+0">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="%3m@8iISIbRYa^-{+D}}">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="YL1]#MZ%,pG{!nB}maW}">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="0i,/h!@]0tS,vF258z(v">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="WNcvtvgEPm5E;VAgz|AD">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="eyl7=ucwunO6$5~?_yKQ">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="S6(kw7U3@@NVCbu%_k4R">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="%0#0W}(4zOE{6t[Es^lL">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="*T5M#]h/bT$5`@L%3#NC">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="aXfSthEJ]T$25,?1dxzr">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="y=z@vg$Q_(#iko`9EyPi">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="nlsvXbTC(O:0E!+=%7j,">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="P1zuGW3(Q~8:47s}+T/S">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="3sDhi_mT,1;qCWrZ3^H$">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="eR3e[RH7slOOdoLTy=Gx">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="vUuH[YV:S%R,.F]S,(ni">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="!=htAw(W]u`Z}u*Z3AU~">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="lgfPGc];:;|5vn#Ywz-^">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="X|nmq`}Tfn9e5#FDI[i`">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="1lTSAs!SlX31A!f%4rAT">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="s7PENY(}757yfI^{(lzm">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="Z;z+r:a$GccU7i7V_YQT">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="V!P5~wBun}7;Ie~B]S8W">
+<field name="VAR" id="a3G$aBMZ)yEdxKqYTMTx">forwardPower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="a-Z6GG1/V}l8Bm|kwz*Y">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="*|5?G!0n?%WN6sVg)Ut6">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="ImgO-ffkvq!wCxHBjX)5">
+<field name="VAR" id="5gKEIF:)!eQwk%pBbaI}">strafePower</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="zP#;Fegwti6p;?~9o65g">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="9hvYf(pGDC*_i_I#x$t}">
+<field name="VAR" id="GeaL)L-T3{qe+$?9fZ)V">turnPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="dcMotor_setProperty_Number" id=".K%#nF:I.Tov7ew),]*c">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="v/79{2bogYPmtF3~W=y{">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="Ll@hrLz{OGI|?v$[m:`C">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="e`2*qD=-S-ze*wr#{kkl">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="raO!sFyCyz*a:}.b?_aQ">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="1XFD9,WVJ,Aa;*zGV~Id">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="}t(Tb$Y0sGA[ZBaY|O0J">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Me%nk,,70VhwAMGMwlme">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="comment" id="-y*(|}T/MlJ]*-4k@G`F" x="691" y="-1466">
+<field name="COMMENT">top down of robot motors</field>
+</block>
+<block type="comment" id="g4W_@{L*7e4;quB[,pZy" x="683" y="-1376">
+<field name="COMMENT">2</field>
+<next>
+<block type="comment" id="^bSkJ4^o5))!bIId~ukY">
+<field name="COMMENT">3</field>
+</block>
+</next>
+</block>
+<block type="comment" id="0=2h-/obC6MsxS*pr2cX" x="769" y="-1379">
+<field name="COMMENT">1</field>
+<next>
+<block type="comment" id="i$n@#U%Mnv~dT#h13ww4">
+<field name="COMMENT">4</field>
+</block>
+</next>
+</block>
+<block type="orientation_getProperty_Number" id="K=`O{cbuSi:6o#z2N;pf" x="3009" y="-1419">
+<field name="PROP">FirstAngle</field>
+<value name="ORIENTATION">
+<block type="imu_getRobotOrientation" id="x6n}M_QG9_$fP~kt;4!E">
+<field name="IDENTIFIER">imuAsIMU</field>
+<data>{"IDENTIFIER":"imu"}</data>
+<value name="AXES_REFERENCE">
+<shadow type="navigation_typedEnum_axesReference" id="8l%AwpYLq+=lkrc4KerM">
+<field name="AXES_REFERENCE">INTRINSIC</field>
+</shadow>
+</value>
+<value name="AXES_ORDER">
+<shadow type="navigation_typedEnum_axesOrder" id=";yE22Jw$O~0mF3qk9hR#">
+<field name="AXES_ORDER">ZYX</field>
+</shadow>
+</value>
+<value name="ANGLE_UNIT">
+<shadow type="navigation_typedEnum_angleUnit" id="wi3Hb;xwn)7sE#::X@ca">
+<field name="ANGLE_UNIT">DEGREES</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+<block type="controls_if" id=";O|[%3:s9lI2O_OT}-.," disabled="true" x="-52" y="-1061">
+<mutation elseif="3"/>
+<value name="IF0">
+<block type="logic_compare" id="}]VyDBtxg)Jd_i}!0?k{">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="_CWz}+`=3a_,@aC,1IYr">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="9+,_sr.mPI8i*uS;+h!V">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="_Vo~gOdEMr-1;;Q%Ns@4">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="aB.rvX]1s2;!oJG:TAhv">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="WbVHY2^AUGo2!v]Z9!kq">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="5~`3+GK]zBxWZcYskB#]">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="$GR{f5cg$i,ifKObb{M1">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="9g=t,1jAjX!V#?,0C,z-">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="/vG2!!Z~{Ax?*;E^m54}">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="J?X;_I1!Lcm*d;t]T`Wz">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="jRy6*AsNEa*^bQw5;Lf[">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF2">
+<block type="logic_compare" id="B)~o6`${o%+6p02j-k*c">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="|=svX15+8fLG`QlaO2h{">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="hQ}51wt#|q}n}~y,mN/)">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO2">
+<block type="dcMotor_setDualProperty_Number" id="omgj^1*~C,KB.H^`LG.)">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="r)1^vbuc_VRb;Lk54`QC">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="T=l{e82Gn|D=gkQGH_Fr">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF3">
+<block type="logic_compare" id="GwUYedd/~A^_Ll$XOf]0">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="h!CSV{3IxJQ!8R0-ShM-">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="HECqFj:N(,diQ5Ke2o2u">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO3">
+<block type="dcMotor_setDualProperty_Number" id="Ylz@WGpVb)(ab+{;kxDh">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="{f]Qw_#_~!,.EYAo/SoI">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="+^4{n:jB0BU$J/qX%wA=">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="!g?osl=`b_P|cDlEMlZA" x="539" y="-1075">
+<field name="NAME">be old</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="comment" id="0w[{Z2tr|*gFC]Tt8{QL">
+<field name="COMMENT">tank; right joystick = forwards and backwards front and back right wheels</field>
+<next>
+<block type="comment" id="dxO7EqUzbCM?;sVF0Ci6">
+<field name="COMMENT">strafe on triggers</field>
+<next>
+<block type="comment" id="nrIWb;wy|zplTKUqr}f9">
+<field name="COMMENT">cross for colection</field>
+<next>
+<block type="comment" id="Jh/;L$n@JuX8AQJDFCul">
+<field name="COMMENT">Put loop blocks here.</field>
+<next>
+<block type="comment" id="xDR/rq4:Io}or{|2V!iX">
+<field name="COMMENT">forward and backwards drive v</field>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="r`#@bogGFOe44271i5tK">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="DM:_5gQc0!b${C)@|}_@">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="*?C/SND(X;).mP};aor-">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Ui-iC?C!vzavL@TH,Fgk">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="nIo!P(HVfqb,?.EOt5~/">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="_t*{8m#;_d6VhlNZ+]S8">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="iPl=R:nD;@l2@Dc8rqU*">
+<mutation elseif="3"/>
+<value name="IF0">
+<block type="logic_compare" id="J(jf3CY@-h-eg;@?E)3i">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="*qdM-7W_m6gX2KyaoGQE">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="}e}NgOWY_(I?RLx8u-#7">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="|?PqNA7=9W!S|,p[?C^*">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="n.,}grhyy1x#-s+{t*Q8">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="iu+W_VtX{KqOk${-We=v">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="!oHYa:XI%z,%oa{Kc.q|">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="logic_compare" id="5Wetqqdl0jd0}]}tOfo)">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="+j|S-od{_eF$(h:s4I*G">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="RJB*v8{K2)Sx/w0V{t~S">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="mln10:Fnbbt8$XbMFRJe">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="CdK,``6K5,#{7ZhWt5%!">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="^bo@0)6*-e$=gA*N./SX">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="aXCOvZJX-^U8*UtH[A-*">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="+.#JN@gQTux]/ti4xPN6">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="`-!zcl_5w^bRP?FLGqNN">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="ZfY5bl,=@iZI:2k{k])F">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="xd}y!/LH5S%.;hS.Vh~y">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=";fH%eQ`Lp]PJqAlLo;yD">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="VZcEHbenPrZVK:G/TIf.">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="[-3)1.f,!5Dh2U{9ZO=Y">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="2Sg0Y@|P,.ymCpgi^XJd">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="J@qQg7mT9GOb^hTDre%~">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="}8$sQ[0[V=_5U$XD^hT$">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="mMpC/~G.{hT6^90T;vw-">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="vyA=CC%mv.(*zUyt[~7e">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="logic_compare" id=";H:e^,u%RcA`I]]Cr[X;">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="l|/ycitX39CGa;aR$aGd">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="09ln7w)G/DaH5?Uzk?,P">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="K@faOC)q4iA)sn$oNS|J">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="wn?pB/(A[3swl[8s6Hc4">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="`v1J~a)|vuW|q)-3ZD[7">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="2`B$jH4OT9aCA.9%9Q]O">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="vPoq1k.`[}z^))oS#d%P">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="cgpz|^{3w.z?C,+cUa9:">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="P9+A5a){k9k5?}W_Q2tq">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="|K[]deh+w#~vem*Nu3}k">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="l5S,U.;q9p;(wrCM[~E{">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF2">
+<block type="logic_compare" id="RT1Gh9?O7GkyR5Dwn)bQ">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="B;cnE{U#%l0_nL]ETIEo">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="4pN-qI0A^aDuvQXw(x::">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO2">
+<block type="dcMotor_setDualProperty_Number" id="(u#Q/i-E181#eLy`:/cg">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="jJq)g5tDPLvunZzQt$?|">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="$:W!9`:!eeceZexK9$i1">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="FxR`=L7A`[B#Y)jb$zy`">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="logic_compare" id="Lc599FvppumhtkK2iC}l">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="ot*fraAw.|L|Czs.*bMq">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="KNcueYl0kJPtm7$bZJcf">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="^,LJ^8W5Rp;-PhL1tkmI">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="$91vvk~96J`]%nOVBHEq">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="YL!Lm;:0pUT?W2j+E8{2">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="#M^*]P0+cBKi=B#uW/S@">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="ik90]0Z7t~Ph}297DjLk">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="c:)$)wHw(Z;.DQyIcWA;">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="a(1,#ybx3*Oq=nN(q$1j">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="e5L`py$kE?u(7#KlMY*c">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="K;X?g_R{F$Y!9fc,zI/i">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF3">
+<block type="logic_compare" id="iQUnfCN^?-pUpYLF-16!">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="j:W#n,T@eNSFxAX92U6u">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="(sZyh/mE;dd{!c3:eu}}">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO3">
+<block type="dcMotor_setDualProperty_Number" id="kR_Ou]U@(t)a1Sz}soO=">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="lN`TmD7vXK`Dvh~L25M`">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="V~U,jT[Db.-ruwZ1f6rV">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="=*,S}.?=t@vse=^(,%k$">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="logic_compare" id="1]$X{Ze*jgG)qolh0xz4">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="w%rL6nsm*51iUNJgM8a0">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="2$HjZ#Y~J~;=tWUB)!B~">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="DO]/vd6B~{-^OV9MzM{h">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="N{{BLgsGV7QG*+-7i`^Q">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="jxRLn.O)/A3:U#ZFF;H#">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="`|vQxfWm8oxFMceR5Thw">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="Dd|;J=FOxz~,9d?91Z9M">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="1tu%p}e1I4rw~y$_rlB3">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="Q!?__9(6_1__p^7@(9*D">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=",7D1njn,`*AwV1)55[bp">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="+c$5XKor`#Ylh%S|tNuv">
+<field name="NUM">-0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="O`tNn$IH]$0z1`:W6dU{">
+<field name="COMMENT">forward and backwards drive ^</field>
+<next>
+<block type="comment" id="EbEV,]r/F+YNu4a6EMWG">
+<field name="COMMENT">left and right strafe v</field>
+<next>
+<block type="controls_if" id="=eR[-?4#|v2kAOx]81rW">
+<mutation elseif="1"/>
+<value name="IF0">
+<block type="logic_compare" id="AoGF[lG})TA=)G4mrG(3">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="A25@[?z5zs=W?-G%6JWc">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftTrigger</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="~IZM;C.t-y2[9=@ygsP)">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="2wvm#/AM`8$23rF91vsA">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="]V$O(b?F1=.r`fi4Qt/R">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="B$ZIO)4Q/w~Y:@l.TJ_.">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="?[Rqb`1i.}[$xmbYR2(Y">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Ch|lxy({%SNim.@*6!r}">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="tVi6gvcIOLF}Bah9h^WL">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id=".H4`b3icN?oS*zyDhP[%">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="F%h(zjz7bSh)CFrm]`b{">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightTrigger</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="aF#sUPxCYMkP`8*^wVcl">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setDualProperty_Number" id="mWq$^8Z}p@xI^$XQjN0|">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor2AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor3AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor2","IDENTIFIER2":"testMotor3"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="GelD+L:V9eeG2}O4uYi%">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="Vz+hRcqSh]}$2L@rXEc;">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="Z0@c|hR+8^-yuF7Z?B-4">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">testMotor1AsDcMotor</field>
+<field name="IDENTIFIER2">testMotor4AsDcMotor</field>
+<data>{"IDENTIFIER1":"testMotor1","IDENTIFIER2":"testMotor4"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="N](EzK8fEB{Z50r*)9W5">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="DC@4V(E8H`0]gVjVgokt">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="nmM@aO6?)ECB;2KSzx-m">
+<field name="COMMENT">left and right strafe ^</field>
+<next>
+<block type="comment" id="l.93)JkA.)BMTle[S+/U">
+<field name="COMMENT">GP 1 ^</field>
+<next>
+<block type="comment" id="+,[YEdSvlCb:zUp_}w%2">
+<field name="COMMENT">GP 2 v</field>
+<next>
+<block type="comment" id="gbV2c3fuO`jbgW@_v-iP">
+<field name="COMMENT">colection v</field>
+<next>
+<block type="controls_if" id="!lPvcthyqN!LX{:JMPCa">
+<mutation elseif="1" else="1"/>
+<value name="IF0">
+<block type="logic_compare" id="{oO/RhqV`(s=}FK-[u`0">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="_lT?[tgWJ%DUg/f)mgMt">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">RightTrigger</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="~f^QxQisJakSqrGs`,6C">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="?G_6@sL[ceW;B`jd7.v$">
+<field name="IDENTIFIER">colectionMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"colectionMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="iExy^9+hS.?c)9X;ryQ0">
+<field name="NUM">-0.8</field>
+</shadow>
+</value>
+<next>
+<block type="crServo_setProperty_Number" id="{J$^]2!x}3y%Er_k^CO[">
+<field name="IDENTIFIER">barContinuousServoAsCRServo</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"barContinuousServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="0Hy}NQz?:h3qFAfZ_5?{">
+<field name="NUM">-0.7</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="}Eg/R(?5EKXR7+TZ:CL{">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="Rrn:kLMZ^%gMQ1^Ga.%t">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">LeftTrigger</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="wUeZTM)}C2Yaa+V.C7`#">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setProperty_Number" id="krNyef7IRlr?[M6DTNCv">
+<field name="IDENTIFIER">colectionMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"colectionMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Ca|d1NZO[*oe+ovWjZoE">
+<field name="NUM">138</field>
+</shadow>
+</value>
+<next>
+<block type="crServo_setProperty_Number" id="}#T2yudaR=7F%tE21G[9">
+<field name="IDENTIFIER">barContinuousServoAsCRServo</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"barContinuousServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="#EO}?tIncVO?h;Z5F`b*">
+<field name="NUM">0.7</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="dcMotor_setProperty_Number" id="j8N)]ZNYM0v,bM@mB$GB">
+<field name="IDENTIFIER">colectionMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"colectionMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="]Cz55*.GZQY)NPI~[g[z">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="crServo_setProperty_Number" id="2MkFRY2#0@S+GmY1xx]1">
+<field name="IDENTIFIER">barContinuousServoAsCRServo</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"barContinuousServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="9|b-mE|z}[9B7eR?r,[~">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="3W@l4JDH4S;P@J8scPX?">
+<field name="COMMENT">colection ^</field>
+<next>
+<block type="comment" id="3d,!d[F]E-w:`P}=/E=4">
+<field name="COMMENT">pink is continuous, Servo white is servo1, black is servo 2 </field>
+<next>
+<block type="comment" id="HBrc5UgV+qpf1GD=]BdK">
+<field name="COMMENT">deposit arm up down v</field>
+<next>
+<block type="controls_if" id="vw9!wGw_|24ZKfZ,Zj,~">
+<mutation elseif="2"/>
+<value name="IF0">
+<block type="logic_compare" id="Jmn{o~.R[HS(NDMpa|RH">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="R.tJ;{2Zay3$Vfy|8gK*">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="-?Ua-xDv_,!E2Q-^:D5D">
+<field name="NUM">-1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="WoTytV#_$#yM%Z=!7dJL">
+<field name="IDENTIFIER">depositArmMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"depositArmMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="~D,g*)e3w[t,Rn5$$tGA">
+<field name="NUM">-0.55</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_operation" id="{}/u*Xo260jtOQVY@nq}">
+<field name="OP">AND</field>
+<value name="A">
+<block type="logic_compare" id="XSe/0YGR3yF2}w0S!![g">
+<field name="OP">LT</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="h%]XPVs[E^!SI+rZXY{I">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="Bj!dpnLjaQU7gKLK;aIz">
+<field name="NUM">0.3</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_compare" id="HM0[VtPr=RT%ij(U6WQ=">
+<field name="OP">GT</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id=";U}9U~@eD^Ba_4KCD~9v">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="X27eaQUF;}7H_)((y4UK">
+<field name="NUM">-0.3</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="dcMotor_setProperty_Number" id="_WRQ]a_{*xsq;FkApkaY">
+<field name="IDENTIFIER">depositArmMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"depositArmMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="ZB1Ye0YTrb()KEf8Af]}">
+<field name="NUM">-0.1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<value name="IF2">
+<block type="logic_compare" id="$HR^(rdk)[Hb*:Cgk8jo">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="*]iAz7P`TUw{=E.6*l/C">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="s8M7u`|Va!.RF^vj6U1B">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO2">
+<block type="dcMotor_setProperty_Number" id=",Qm7X.KBCpK@$I3;;`/l">
+<field name="IDENTIFIER">depositArmMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"depositArmMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="{{2^aDZn,.]t4/;7?2AV">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="comment" id="=[}`A5[_$eheRoi+vB76">
+<field name="COMMENT">deposit arm up down ^</field>
+<next>
+<block type="comment" id="M}Wc34^1.]v0feyTn.V$">
+<field name="COMMENT">servo control v</field>
+<next>
+<block type="controls_if" id="cDddG5K?fj#!p63|y0;Z">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="thH@_T$KF)ja^nuc$.^[">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">DpadLeft</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="20|eE,q(_bzB4Nku6;,9">
+<field name="IDENTIFIER">armServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"armServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="}8BJA]cRF^fJ(jVA0;q!">
+<field name="NUM">0.64</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="controls_if" id=".%;l3YG:=Y*cIF$(/!o7">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="d_jat7q-esBiT!Awb9he">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">DpadDown</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="%LEuPA-Y5oEZl1KIXadj">
+<field name="IDENTIFIER">armServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"armServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="h@}#4iq4[DZGQky$#2_1">
+<field name="NUM">0.66</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="-ZMmJuxJ`9^[8rl$Pt_I">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="-$xZuvu4RAqVWd7]CpPP">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">DpadUp</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="CY?Y7d6/Gbw=Ue2Gx|S(">
+<field name="IDENTIFIER">armServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"armServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="I-IcGWW?[Z}rJ9Nw)+!:">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="comment" id="aU%rODw`t2NFqLT(]Sg;">
+<field name="COMMENT">servo control ^</field>
+<next>
+<block type="comment" id="W,ruirxua^XPcl7f$eZ*">
+<field name="COMMENT">pinch servos v</field>
+<next>
+<block type="comment" id="gH+bMfR;Q-:gjG8`=p^t">
+<field name="COMMENT">black is servo 1 and white is 2</field>
+<next>
+<block type="controls_if" id="J]LU^Q^*@`Hh]1-SA3O)">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="t}_u(4{ha|n0Qv/c#4kY">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Cross</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id=")0FsUb#xCtY^F9}[35PT">
+<field name="IDENTIFIER">servo2whiteAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo2(white)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="d8NH_K]{!H@8)g)s1tWx">
+<field name="NUM">0.42</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="+M4fX,3h:(o60ac!K{.8">
+<field name="IDENTIFIER">servo1blackAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo1(black)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="kp5D(e(6TaeoW~YVhn?#">
+<field name="NUM">0.28</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="W-zua~ndG2CA?:x9+-]3">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="i2jKx;ko1AZF}xTnf#G*">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Square</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="6sVLZ]AK{Ox;(GsI5uri">
+<field name="IDENTIFIER">servo2whiteAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo2(white)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="3W(^[SY#8l8-T^ts~#$g">
+<field name="NUM">0.335</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="21;,_9FF6T4xC|z=/,0U">
+<field name="IDENTIFIER">servo1blackAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo1(black)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Z8L1/$Wl;zdjWGqVy32|">
+<field name="NUM">0.35</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="Z/[=zXNm9c5jwb0yRU|~">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="$W4hIaMa+*4`V/M98g14">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Circle</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="lQ*;9$/lSgD~aCH~d$oX">
+<field name="IDENTIFIER">servo2whiteAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo2(white)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="t_CXTbVU;gc~nQ!X@*4$">
+<field name="NUM">0.55</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="I@+ANf-z,!OP}1Ut7r|r">
+<field name="IDENTIFIER">servo1blackAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo1(black)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="bK~g_m(nqQMfoUBqjds#">
+<field name="NUM">0.15</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="+DL7kpVC,bwL8J*;[rFP">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="]cIdTYwFx8#^+kBW?HFi">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Triangle</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="ND6^WY/co75WUH/Z_Rae">
+<field name="IDENTIFIER">servo2whiteAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo2(white)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Agh(=^WTUu7OImHg/QN;">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="zakFI}~zjq#xz#B`esgY">
+<field name="IDENTIFIER">servo1blackAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"servo1(black)"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="HBH52BLJbscN.jf2B5+j">
+<field name="NUM">0.7</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id=":J(*7I46p#?b12O^+h1@">
+<field name="COMMENT">pinch servos ^</field>
+<next>
+<block type="comment" id="c);M!lc5s-)/V:Ww~3@P">
+<field name="COMMENT">END GAME v</field>
+<next>
+<block type="comment" id="6#^eX$ICvIjlJ1*$1Qn`">
+<field name="COMMENT">hanging arm v</field>
+<next>
+<block type="controls_if" id="x8ODSOsW|DbCQ?ocsJ]F">
+<value name="IF0">
+<block type="logic_compare" id="-nAS?-(qQKE`na0ZTUq@">
+<field name="OP">GTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="ti(F%{FSAZzHR]}}Q0#%">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="[~A8)6,S#kiOD~#lKJ94">
+<field name="NUM">1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="pGeK%mopzZi+x@8WF!/u">
+<field name="IDENTIFIER">leftHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"leftHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="rn`{W~.1vkA!?5W0{G#J">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="_SAupD:*)cu}lL|5Z#?t">
+<field name="IDENTIFIER">rightHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"rightHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="D0R8y/+LuIsRQ#`UvsK1">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="h9}]RIE`m.ZlIh-t9/9=">
+<value name="IF0">
+<block type="logic_compare" id="a)WZ/j;3u+WX^_sJ;T@:">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="=h8+AkiepF6eM3?7t_Uh">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="M?wA40]9]L]DB()V{7XC">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="j*LNzx4vGSu?WjxkRU8R">
+<field name="IDENTIFIER">leftHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"leftHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="ar4r`NxLp$g@8GT!aM^s">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="C;b`]H@nJ}z:Xw9,-LY|">
+<field name="IDENTIFIER">rightHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"rightHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="an!9c)l{r?,NXNZ*+4Ak">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id=".0oS*]{kW6/./:!mPD-Y">
+<value name="IF0">
+<block type="logic_compare" id="O?s{b_/5Ql~q8fd)K0*:">
+<field name="OP">LTE</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="ksZ,U9j@$.SK05S^%gOV">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="4nI_F/#5ZOwlM`?Us@oH">
+<field name="NUM">-1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id=";#Vvl=-QZQGICXn8u@Qc">
+<field name="IDENTIFIER">leftHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"leftHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="8~ySHmhJaA;h~af?k$Mz">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="qrwPUiJVxGrz-[k(x3,+">
+<field name="IDENTIFIER">rightHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"rightHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="y6Hwt,!RX7nyV9NaF.+)">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="-}0XRR(jd9Td`*{)$:nN">
+<value name="IF0">
+<block type="logic_compare" id="5|=zxIFe=D`8)$Myldx=">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="gamepad_getProperty_Number" id="PG/~FIbH5vJY/2wB?hd3">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">RightStickY</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="I^%I,;zjdh+%?f$%VZq@">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="_E,kK`f0$,1c}o[;U:x4">
+<field name="IDENTIFIER">leftHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"leftHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="6[!#c-!U`?=]*`5{3J|A">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="[@gg#-R0Fz-c)Li/7-=C">
+<field name="IDENTIFIER">rightHangMotorAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"rightHangMotor"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="!zU*C6d3i**Pq~qOEKuQ">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id=",h%z^)J#RoA[6`J4RQz]">
+<field name="COMMENT">hanging arm ^</field>
+<next>
+<block type="comment" id="lgh}s*-AOS5+mB9y!{rA">
+<field name="COMMENT">airplane v</field>
+<next>
+<block type="controls_if" id="U5u%gy:TYW)a=)EtEzEo">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="6M2GoV/qz{ts;nUEGdBm">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Touchpad</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="d*WtSwy*e8kJ)9uRQCOD">
+<field name="IDENTIFIER">airPlaneClampServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"airPlaneClampServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="v9g}juMkMd;rE=toV,d_">
+<field name="NUM">0.2</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="o!-XsHYsHKkRBuQ:%/F3">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="2!Q@p_^1[N^J3EfJt?s|">
+<field name="NUM">200</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="8aF=.:][:)mm//EnphE,">
+<field name="IDENTIFIER">airplaneServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"airplaneServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="f#6~O_i=zsv`Sa0x~.~-">
+<field name="NUM">0.6</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="1-{x4?,SM2Y-S*Wnh$mn">
+<field name="COMMENT">airplane ^</field>
+<next>
+<block type="comment" id="P];u/$~?iq[W.^H@H?%^">
+<field name="COMMENT">INCASE STUFF HITS FAN FAST AND HARD v</field>
+<next>
+<block type="controls_if" id="3.?`?QEdXl+TH3yU]9,R">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="+vXLYO2Mmj+~Gfv!}r+w">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">Circle</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="{^uj+!PrC@#[;oZfgzh`">
+<field name="IDENTIFIER">purplePixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"purplePixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="+a/=_?$QW]bz.$noXw]2">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="x3o1KMZM3{`:=lLT3HUG">
+<field name="IDENTIFIER">yellowPixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"yellowPixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="R*|DDOuvxng?qWj*NX^1">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="9h43Fy,8Er:5B|g3:T_7">
+<value name="IF0">
+<block type="gamepad_getProperty_Boolean" id="nbS1#H?i*k0][nG`{[W2">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">Cross</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id=";M|@N4$=RJLJxSEf-TpY">
+<field name="IDENTIFIER">purplePixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"purplePixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="Kh8B7X:fW=`EGH02kN$s">
+<field name="NUM">0.85</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="6t+)g5UjpdO(JhF:isb!">
+<field name="IDENTIFIER">yellowPixleServoAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"yellowPixleServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="gBdl~2^z:/@WCe}Oy$C5">
+<field name="NUM">0.65</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="eoaO,#@I(P6P1{X1/{D-">
+<value name="IF0">
+<block type="logic_operation" id="Pr1`}SHw+l}SzyHGA0e4">
+<field name="OP">OR</field>
+<value name="A">
+<block type="gamepad_getProperty_Boolean" id=".wo/*Flrw:B~Hrb_6!2,">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">Guide</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<block type="gamepad_getProperty_Boolean" id="yHY;`c4|~@Q_y`6L2-dp">
+<field name="IDENTIFIER">gamepad2</field>
+<field name="PROP">Guide</field>
+<data>{"IDENTIFIER":"gamepad2"}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="controls_flow_statements" id="fV{mkXoV@yee`90*rEh)" disabled="true">
+<field name="FLOW">BREAK</field>
+<data>{"block_warning_hidden":true}</data>
+</block>
+</statement>
+<next>
+<block type="comment" id="?4.hGF+l^?b0rW|~[Co|">
+<field name="COMMENT">INCASE STUFF HITS FAN FAST AND HARD ^</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="PAN)2/pY(V(s3w2LftWD" x="-1166" y="-693">
+<field name="NAME">booringDrive</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Direction" id="ko-#PsgA*)#XP9eCU]Y`">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="bs{WK3P(nx}o0.D|KnuG">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="PC{Kz[[,NOG+1V)RPjW;">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="W](MG$28b_$pR8cI~^hv">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="__1=W!m4b0_uFi]mN5+v">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="^;iKEera5f3]It#XzEYY">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="@7;L([usKepNs8521Z;q">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id=".87tU@Vejx`d_U+0TTU@">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="-i8Uy/mX%-VHv#rghGMA">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="KGy$S|xyQPyWUt7I%{%P">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="o5L?4*B(9#D,29L5!?^O">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="[s)nJ`baeHq]Aj!ZHF5T">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id=";Sdc8j{SzF9tj3_xzu5v">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id=")8A[cW7IJkGy3k=^VSaV">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_ZeroPowerBehavior" id="MUI^(G+u+6d)q,dLGhx^">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">ZeroPowerBehavior</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="%rbYB~5Ojow7WBK@l0pd">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="controls_if" id="rt#f=.7}Z6/~m,,qU:Kk">
+<mutation else="1"/>
+<value name="IF0">
+<block type="logic_operation" id="+h}ATi)|X2b1hm2?m@K(">
+<field name="OP">OR</field>
+<value name="A">
+<block type="logic_compare" id="gQRC5sA9;{Y=*Myd!T`J">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="meyb~e4ceE4%m7;{aFo7">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="{8|ku8cTJNNmp0F:EDyT">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="x!b%-H^s2UJrs]P{h8rf">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="FWea8+wBCza(HmBO-I.~">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_operation" id="P%Jy)yO+sA:5F*LI[sM7">
+<field name="OP">OR</field>
+<value name="A">
+<block type="logic_compare" id="8v}^ce0l,-HCddW0^sAo">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="Z!WR@JFSURg@VDm}1+KW">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="7XPcrbf61erCbK5jHk-B">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="I-``EOo%^,%RL13-|yb8">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_compare" id="V)@)JdWV4S;Pc]%-3uCC">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="tlZ3OO-=FZIP9jrlbbbp">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="UTaeSuvu-3x!JISm-r6A">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="Zw7%+UAdPraIuQYL|K3W">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="^LP#N4(d}U%)8vY)Z9Oj">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="nkGrHSm1v83+)1{LU1Zz">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="f[Kj@c1,_LAQnsJ9BN|a">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="nGmG}*apz3PKQ2`UEjjN">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="TdQJ$a+uPIIjsV(IX:JC">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="BtkjcFh!7Ztpj%V$`E1V">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="dEt|wL5iuh~??GiVHI9K">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="ZwV8(*]l6^~|vcUVm_ox">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="}8CdHY4F@Im/p2tw;beg">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="|m(J(%,n|~:G|[N2Su.?">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="rh6A00Khn:m|)cy!_,VC">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="dfDxI*]|[tMShWPuP=-M">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="%:Cr/]5wZe9]ksdk-T`3">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="e!?|,9u5OsrB/*N0Z0~#">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="=ecm7r0]5agfD~`cA*Ik">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="#g|z8^}2ZEg[y~a.xU50">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id=":k1l~nS^dp:C=eRns@OG">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="}Kg,X:|bb#ypEcMi:Rl1">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="qCf/iyme/0h|.}F#OSz(">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="rokz]b?Og=a^KvXf{csT">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="L+m-oM[5rZzFa2xrp~7z">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="cvW!)-.)!iZ~6d|rn9s{">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="G-J{`~5cQ6lP%z)iy_wH">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id=";_alC;BB5dt82I}?8A},">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="jVj=4-7#u-g#xKm=smMO">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="ljLC74r2h--d$wcI2QkB">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="[Ux*rtkuzFETXOn2-0;H">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="ZjYbW%]JvCo9sGOtd;_c">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="%9^r)(U{#iGB*CnRJP.X">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="97?b;+6YAm`A7xSvzlUN">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="*rB$MKyg,@mDF-M=,P}M">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id=")]w1*zt:Blc3{=_P7!z$">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="{r4c-,JpTI8`zsG7p?PB">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="N6E,M_K/oRHO+c=u$rT+">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="jS?x42UdX5!kCDcG[s6x">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="D%G)L6:Irr:Pc5*Fri~H">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="t!.O_YB~DQSq@9#glD__">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="L-6CkDYypwB[hoH35hCM">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="+|8mG]D6M%,J}-k@]$1;">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="k2cBHg?c3y1*)~eVC!CX">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="c5hNPx|wk{OaHGLF%?)C">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="OcY)WOh1lqRiR@IL#Rs`">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="dcMotor_setProperty_Number" id="oIH_6]-tb-]/G{*43W/b">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="0OVPla`yQ,|jMHt(HW~4">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id=",XWFG+DaM[x_o3kuB31;">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="?n:JE9sT}CGkUo9Z0J+f">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="]MX7r#Q)Z)Zn=vdLBhIh">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="tBW|u(Z5jH;v@Au{dRe`">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="FYJ/*3vu2R}v}7xA8oWk">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="D6B8L1f(MD?D0{,/v/uW">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="telemetry_addNumericData_Number" id="t-g]x;;VPlZx]-,(X=)i">
+<value name="KEY">
+<shadow type="text" id="VtjWbRnZ):)$m4)AjlV=">
+<field name="TEXT">IMU</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="_rcCIxyZaLq-#ny*]iu%">
+<field name="NUM">123</field>
+</shadow>
+<block type="orientation_getProperty_Number" id="leB+9:2PJ@M$LmC%g}AZ">
+<field name="PROP">FirstAngle</field>
+<value name="ORIENTATION">
+<block type="imu_getRobotOrientation" id="+g%{7(s)w8%B:|(x;0bf">
+<field name="IDENTIFIER">imuAsIMU</field>
+<data>{"IDENTIFIER":"imu"}</data>
+<value name="AXES_REFERENCE">
+<shadow type="navigation_typedEnum_axesReference" id="sfX-{m)m@kG8a`Zg~J]r">
+<field name="AXES_REFERENCE">INTRINSIC</field>
+</shadow>
+</value>
+<value name="AXES_ORDER">
+<shadow type="navigation_typedEnum_axesOrder" id="Z2XxXa9T;2Y1r7ruPe]M">
+<field name="AXES_ORDER">ZYX</field>
+</shadow>
+</value>
+<value name="ANGLE_UNIT">
+<shadow type="navigation_typedEnum_angleUnit" id="dx8+1EenM16#FDdQ9~jl">
+<field name="ANGLE_UNIT">DEGREES</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="telemetry_update" id="BY$[q2ZWvqGK6mr#B9;;"/>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="comment" id="on~Dx3/M2^}G#zXWGW(]" x="1966" y="-434">
+<field name="COMMENT">frontLeft</field>
+<next>
+<block type="dcMotor_setProperty_Number" id="I/8y4)KywG|X1Acm.WPW">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="L@OzBy8Q=!1sp0r;DzfQ">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="comment" id="(4_4WOOvZY-N^)$;its?" x="1700" y="-411">
+<field name="COMMENT">1 == 100% </field>
+<next>
+<block type="comment" id="TheItRd;yt.|VYycm%d|">
+<field name="COMMENT">0.1 == 10% </field>
+</block>
+</next>
+</block>
+<block type="comment" id=":;0Y!Dvf6~%]bi.Npb1M" x="2309" y="-429">
+<field name="COMMENT">frontRight</field>
+<next>
+<block type="dcMotor_setProperty_Number" id="C3y^DLtDBzNnO8C@lF:R">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="K(;?Z?WkO|/uwFa6$*JJ">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="comment" id="[b[R[1y._7|!2my}vN1[" x="1968" y="-323">
+<field name="COMMENT">backRight</field>
+<next>
+<block type="dcMotor_setProperty_Number" id="B+Zz`sNvR^{buXi}j%zT">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="cCVh9m=/h=VL`_Q7`ShY">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="comment" id="/@S?}1|xJ#MTo!:RG!eK" x="2318" y="-325">
+<field name="COMMENT">backLeft</field>
+<next>
+<block type="dcMotor_setProperty_Number" id="1U4nO@^YTR8}[X^8;(J2">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="2WDLQ1R[7E`W%Kj,;G`V">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="1618" y="-259">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="45" w="532">This function is executed when this OpMode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="comment" id="7v~H8^J6Krl)y|a7q;^C">
+<field name="COMMENT">initialize blocks </field>
+<next>
+<block type="procedures_callnoreturn" id="3ODw(Q~68N_mjNg8ac(;">
+<mutation name="initializ"/>
+<next>
+<block type="procedures_callnoreturn" id="{fLbY)=JY*!bi4=Jz/g!" disabled="true">
+<mutation name="setAllMotorsForward"/>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="comment" id="WwHSTP/x_G_iP0QTc,?7">
+<field name="COMMENT">running blocks</field>
+<next>
+<block type="controls_if" id="}Q?5mbxSO8Di;i!__6[y">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id=")o%YFX/#9kvv^sgXr4~5"/>
+</value>
+<statement name="DO0">
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="linearOpMode_opModeIsActive" id="CepGt92M`t(a,e;TiA2O"/>
+</value>
+<statement name="DO">
+<block type="procedures_callnoreturn" id=";$(:vLyC%rrsR-EG+_Dw">
+<mutation name="be old"/>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="logic_compare" id="9xMPnqEy6Ey+XRLx/TZZ" x="2403" y="-4">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id="zWJJiZGDJX5}j;t*]{]}">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="ZnyyZOHLa6tWL|!-XxzO">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="/TjDXqVdwVGGwp..gjsM">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+<block type="controls_if" id="^txNh*@!%ZxDK5BHi7,$" x="2199" y="12"/>
+<block type="dcMotor_setProperty_Number" id="Cnp;7TXIbkO6*0kGhm:[" x="2267" y="109">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="t,(e+EMsD@Up0.Ub;!+3">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="FLlJnv!pmeS/c2;N2;:n">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="(V#Mesi8y%uwr!@qRB9v">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="fJ),GhJ@_ay3wlF+}P@R">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="u[cJ3~64eFUe|Rs~.ngl">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="V~=X,G/k%7qM~bc)p1Ma">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="9w@*.=jE/.FSqcK?j9mu">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="math_single" id="v{82^7jV_*x6tq-sLxE/" x="2586" y="108">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="h)j2wYgCa9i{}Bs;8Wb%">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="gamepad_getProperty_Number" id="K@e`$(VUNQeqKh00-JFv" x="2713" y="110">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="gamepad_getProperty_Number" id="7AU+RCg1;_31D1J}0fqk" x="2712" y="135">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="gamepad_getProperty_Number" id="!o|)}~F}.xt:2d2QH6UG" x="2713" y="162">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="math_single" id="p6S7B3GA5X.u=kPy}u:o" x="2590" y="190">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="y*Fz9!+h{v_u00Nk;@.9">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="gamepad_getProperty_Number" id="R~fT%CAyf0ZZD-hXDIYz" x="2713" y="189">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">RightStickX</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="procedures_callnoreturn" id="phdFiC}evGrM.GqH]~HK" disabled="true" x="942" y="295">
+<mutation name="be old"/>
+<next>
+<block type="procedures_callnoreturn" id="%6UC$.l.Q~R^c}kF3|X1" disabled="true">
+<mutation name="booringDrive"/>
+<next>
+<block type="procedures_callnoreturn" id="sqIhxX,g)#b!1KY66O?n" disabled="true">
+<mutation name="CoolDrive"/>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="controls_if" id="@?7!a~(_-3c_;2/`]Xdr" x="1781" y="353"/>
+<block type="logic_compare" id="SnJ51wXiBv#+JX$QNDNg" x="1866" y="451">
+<field name="OP">GT</field>
+<value name="A">
+<block type="math_single" id=".*RFt$-H/[,jo*6eO18H">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="#WS0ZKCfRt-6#fwHus%I">
+<field name="NUM">9</field>
+</shadow>
+<block type="gamepad_getProperty_Number" id="l=vJ3Jq-}wf?S%|[O|-]">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id=",0p-#~T/*e7*hPL[^cwX">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+<block type="dcMotor_setProperty_Number" id="5CRROFV]B|(Q2IYD:2oq" x="1762" y="563">
+<field name="IDENTIFIER">testMotor1AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor1"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="+RKM.ni[}E@uYo(YYd=.">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="Xj=@PxYFJ,*FyZ.s9v.0">
+<field name="IDENTIFIER">testMotor2AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor2"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="D/652OfFn(t0t[]f?Bc@">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="58Am(}yI,.,Acn44875E">
+<field name="IDENTIFIER">testMotor3AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor3"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="e!#ML6KJndQ?pYIhrK7Q">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Number" id="ox#nj-;@6T,rKkNqW2^9">
+<field name="IDENTIFIER">testMotor4AsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"testMotor4"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="`n#8P)9Eop7c(t#Q%7tB">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+<block type="gamepad_getProperty_Number" id="D+/}.c0M0[xvG}d[cZ#N" x="2243" y="553">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="math_single" id="sD9k%p8{(oq@C1ffot=i" x="2120" y="565">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="gMn.SO]4n`?1hI]E|/jz">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="math_single" id="G_^UZ6VROmOWk@w~/jnh" x="2125" y="595">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="W_j*n;G-w0d])}W=urJn">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="gamepad_getProperty_Number" id="6v)jX@~E@wen,u!xYd*Q" x="2247" y="589">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="math_single" id="Yz0GM^mou#J%It;p2AHa" x="2127" y="628">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id=":go)x@pQ,q4Khtw^$m`l">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="gamepad_getProperty_Number" id="#4Y3K!)uJ)bZLO^*S3A^" x="2254" y="625">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+<block type="math_single" id="GskZ+9T{d!0=7E]r$Jj0" x="2128" y="660">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="Y;w]27QqPQ?+JUSJ%SF]">
+<field name="NUM">9</field>
+</shadow>
+</value>
+</block>
+<block type="gamepad_getProperty_Number" id="5{y]kxKs@(A1BJ^]-y[/" x="2254" y="658">
+<field name="IDENTIFIER">gamepad1</field>
+<field name="PROP">LeftStickY</field>
+<data>{"IDENTIFIER":"gamepad1"}</data>
+</block>
+</xml>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Extra>
+<OpModeMeta flavor="TELEOP" group="" autoTransition="" />
+<Enabled value="true" />
+</Extra>
